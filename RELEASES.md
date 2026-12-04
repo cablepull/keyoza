@@ -15,11 +15,13 @@ features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 
 | Version | Date | Commit | Licence | In one line |
 |---|---|---|---|---|
-| [0.1](#01-what-do-we-depend-on-and-how-do-we-know) | 2026-12-03 | [`4cf8682`](https://github.com/cablepull/keyoza/commit/4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d) (0.1.0) | PolyForm Noncommercial 1.0.0 | A use and its seven-link chain, four states kept apart, coverage with proof of absence, verdicts from dated profiles, CycloneDX 1.7 in and out, two engines, 2D and 3D |
+| [0.1](#01-what-do-we-depend-on-and-how-do-we-know) | 2026-12-03 | [`45264a9`](https://github.com/cablepull/keyoza/commit/45264a9f6e8145ae0a4ad5b722a8788df98eb4d02fb60df67b7f91d61837bcc8) (0.1.1) | PolyForm Noncommercial 1.0.0 | A use and its seven-link chain, four states kept apart, coverage with proof of absence, verdicts from dated profiles, CycloneDX 1.7 in and out, two engines, 2D and 3D |
 
 ---
 
 ## 0.1: what do we depend on, and how do we know
+
+**0.1.1** (2026-12-03), commit `45264a9f6e8145ae0a4ad5b722a8788df98eb4d02fb60df67b7f91d61837bcc8`. Found on the live site: on the modular and CDN pages the 3D form of the Rings view could settle for 2D without saying so, because a profile module arriving while the 3D module was still loading redrew the view. A redraw now waits for the module. In the 2D form, labels run outwards from the centre so neighbouring rings' labels do not collide. No change to the contract or to the engines' answers; the engines report 0.1.1.
 
 **0.1.0** (2026-12-03), commit `4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d`. The first build.
 

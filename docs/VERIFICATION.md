@@ -1,6 +1,6 @@
 # Verification
 
-What was checked, against what, how, and what was not. Written for 0.1.0 on 2026-12-03. Every
+What was checked, against what, how, and what was not. Written for 0.1.0 on 2026-12-03; the engine and page checks were run again for 0.1.1 with the same counts. Every
 number here was produced by the command beside it on that day; none was typed from memory.
 
 "Model-written extract" below means: the source was fetched and read by a language model that was
@@ -35,7 +35,7 @@ The `nist-sp800-131a-r2` and `nist-ir-8547` profiles name `RSA-X931` in rules.
 
 | Check | Command | Result |
 |---|---|---|
-| Both engines give the same answers, and the answers on record | `node test/conformance.mjs` | 14 fixtures, 558 requests, 1116 checks, 0 failures; engines: JavaScript 0.1.0, WebAssembly 0.1.0 |
+| Both engines give the same answers, and the answers on record | `node test/conformance.mjs` | 14 fixtures, 558 requests, 1116 checks, 0 failures; engines: JavaScript 0.1.1, WebAssembly 0.1.1 |
 | The schema accepts the examples | Python `jsonschema`, Draft 2020-12, on `examples/data/*.json` | 0 errors in the four examples |
 | Documented datasets validate | `node tools/check-docs.mjs` | 2 datasets in the documents, 0 that do not validate |
 | The ontology page has every word in the code | `node tools/ontology.mjs --check` | 124 words and 57 sentences checked, 0 missing |
@@ -104,14 +104,16 @@ live, so the test was of the skill alone. `llms.txt` is an index and teaches not
 
 ## Not verified, and what needs the author
 
-- **The live site.** GitHub Pages was not on when this was written. `docs/index.html`,
-  `examples/modular.html` and `examples/cdn.html` have not been opened from
-  `cablepull.github.io/keyoza`. They need Pages turned on (branch `main`, folder `/docs`).
-- **The CDN.** Checked once, after the release was pushed: jsDelivr served
-  `dist/profiles/nist-ir-8547.json` at the full 64-character hash `4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d`, and the
-  content matched (id, version, 9 rules). So jsDelivr accepts this repository's SHA-256 hashes.
-  `dist/keyoza.js` itself was not fetched from the CDN, and `examples/cdn.html` has not been
-  opened in a browser: the build environment's browser cannot reach the CDN.
+- **The live site: checked on 2026-12-03 after Pages was turned on, with 0.1.0.** In headless
+  Chrome against `cablepull.github.io/keyoza`: the project page loaded with 14 images, none broken,
+  no console errors and no failed requests, and showed the release hash from `releases.json`; its
+  17 same-site links all returned 200. `app/`, `examples/modular.html` and `examples/cdn.html`
+  each drew all 41 page states with 0 console errors on both engines. The CDN page loaded
+  `dist/keyoza.js`, the 3D module, the four profiles, the registry and the four example datasets
+  from jsDelivr at the full 64-character hash, so jsDelivr accepts this repository's SHA-256
+  hashes. Looking at the CDN page found the defect fixed in 0.1.1: the Rings view had opened in
+  2D. 0.1.1 was checked from disk (41 states, 0 errors); its check on the live site is recorded in
+  the commit that follows it, if it was made.
 - **The Mermaid diagrams** in `INTERACTIONS.md` were not rendered. An attempt to parse them with the
   Mermaid library in a headless browser was not permitted in the build environment.
 - **Trademarks** for the name Keyoza were not checked. npm: `keyoza` was not in the registry on

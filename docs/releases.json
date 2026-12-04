@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.1.1",
+    "commit": "45264a9f6e8145ae0a4ad5b722a8788df98eb4d02fb60df67b7f91d61837bcc8",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "The 3D rings view no longer falls back to 2D while its module is loading; 2D ring labels no longer collide.",
+    "library": "dist/keyoza.js",
+    "module_3d": "dist/keyoza-3d.js",
+    "single_file": "dist/keyoza.html",
+    "profiles": [
+      "nist-sp800-131a-r2",
+      "nist-ir-8547",
+      "nsa-cnsa-2.0",
+      "bsi-tr-02102-1"
+    ],
+    "registry": "dist/registry/algorithms.json",
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
+  },
+  {
     "version": "0.1.0",
     "commit": "4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d",
     "date": "2026-12-03",
@@ -8,8 +31,18 @@
     "library": "dist/keyoza.js",
     "module_3d": "dist/keyoza-3d.js",
     "single_file": "dist/keyoza.html",
-    "profiles": ["nist-sp800-131a-r2", "nist-ir-8547", "nsa-cnsa-2.0", "bsi-tr-02102-1"],
+    "profiles": [
+      "nist-sp800-131a-r2",
+      "nist-ir-8547",
+      "nsa-cnsa-2.0",
+      "bsi-tr-02102-1"
+    ],
     "registry": "dist/registry/algorithms.json",
-    "examples": ["dashi-labs", "miso-mutual", "umami-assist", "tamago-water"]
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
   }
 ]
