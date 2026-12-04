@@ -1,0 +1,1190 @@
+{
+ "keyoza": "1",
+ "meta": {
+  "id": "dashi-labs",
+  "title": "Dashi Labs: cloud-native SaaS",
+  "description": "A build pipeline that writes a CBOM for what it ships, a cloud key service that knows its own keys, and an edge that negotiates more than anyone declared.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments and intrusions behave are intended.",
+  "staleDays": 30,
+  "horizonDays": 365,
+  "profiles": [
+   "nist-sp800-131a-r2",
+   "nist-ir-8547",
+   "nsa-cnsa-2.0",
+   "bsi-tr-02102-1"
+  ],
+  "pivots": [
+   {
+    "family": "topoyaki",
+    "on": "place",
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=dashi-labs&select={ref}"
+   },
+   {
+    "family": "koveraage",
+    "on": "place",
+    "label": "Open in Koveraage",
+    "template": "https://cablepull.github.io/koveraage/app/#example=dashi-labs&view=rings&select={ref}"
+   },
+   {
+    "family": "whoamami",
+    "on": "asset",
+    "label": "Open in Whoamami",
+    "template": "https://cablepull.github.io/whoamami/app/#example=dashi-labs&select={ref}"
+   }
+  ]
+ },
+ "reference": {
+  "algorithms": "CycloneDX cryptography registry (schema/cryptography-defs.json, lastUpdated 2026-02-24)",
+  "cipherSuites": "IANA TLS Cipher Suites registry (last updated 2026-11-05)",
+  "rings": "Koveraage core rings, network axis"
+ },
+ "rings": [
+  {
+   "id": "internet",
+   "name": "Internet",
+   "axis": "network",
+   "rank": 0,
+   "source": "koveraage"
+  },
+  {
+   "id": "partner",
+   "name": "Partner or vendor connection",
+   "axis": "network",
+   "rank": 1,
+   "source": "koveraage"
+  },
+  {
+   "id": "foothold",
+   "name": "From a compromised workstation",
+   "axis": "network",
+   "rank": 2,
+   "source": "koveraage"
+  },
+  {
+   "id": "internal",
+   "name": "Internal servers only",
+   "axis": "network",
+   "rank": 3,
+   "source": "koveraage"
+  },
+  {
+   "id": "isolated",
+   "name": "Isolated segment",
+   "axis": "network",
+   "rank": 4,
+   "source": "koveraage"
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "internet",
+   "name": "Internet"
+  },
+  {
+   "id": "org",
+   "name": "Dashi Labs cloud organization"
+  },
+  {
+   "id": "prod",
+   "name": "Account: production",
+   "parent": "org"
+  },
+  {
+   "id": "prod-vpc",
+   "name": "Production network",
+   "parent": "prod"
+  },
+  {
+   "id": "cluster",
+   "name": "Cluster: prod-east",
+   "parent": "prod-vpc"
+  },
+  {
+   "id": "ns-checkout",
+   "name": "Namespace: checkout",
+   "parent": "cluster"
+  },
+  {
+   "id": "ns-catalog",
+   "name": "Namespace: catalog",
+   "parent": "cluster"
+  },
+  {
+   "id": "prod-data",
+   "name": "Production data",
+   "parent": "prod"
+  },
+  {
+   "id": "shared",
+   "name": "Account: shared services",
+   "parent": "org"
+  }
+ ],
+ "places": [
+  {
+   "id": "lb:edge",
+   "name": "Public load balancer",
+   "type": "loadBalancer",
+   "boundary": "prod-vpc",
+   "ring": "internet",
+   "ref": "lb:edge"
+  },
+  {
+   "id": "deploy:checkout-api",
+   "name": "checkout-api",
+   "type": "deployment",
+   "boundary": "ns-checkout",
+   "ring": "internal",
+   "ref": "deploy:checkout-api"
+  },
+  {
+   "id": "deploy:image-resizer",
+   "name": "image-resizer",
+   "type": "deployment",
+   "boundary": "ns-catalog",
+   "ring": "internal",
+   "ref": "deploy:image-resizer"
+  },
+  {
+   "id": "node:pe-4",
+   "name": "prod-east-node-4",
+   "type": "node",
+   "boundary": "cluster",
+   "ring": "internal",
+   "ref": "node:pe-4"
+  },
+  {
+   "id": "bucket:invoices",
+   "name": "Invoices",
+   "type": "bucket",
+   "boundary": "prod-data",
+   "ring": "internal",
+   "ref": "bucket:invoices"
+  },
+  {
+   "id": "bucket:exports",
+   "name": "Customer exports",
+   "type": "bucket",
+   "boundary": "prod-data",
+   "ring": "partner",
+   "ref": "bucket:exports"
+  },
+  {
+   "id": "bucket:tmp-export",
+   "name": "tmp-export-2024",
+   "type": "bucket",
+   "boundary": "prod-data",
+   "ring": "internal",
+   "ref": "bucket:tmp-export"
+  },
+  {
+   "id": "ci:pipeline",
+   "name": "Build and deploy pipeline",
+   "type": "pipeline",
+   "boundary": "shared",
+   "ring": "partner",
+   "ref": "ci:pipeline"
+  },
+  {
+   "id": "vm:legacy-reporting",
+   "name": "legacy-reporting-vm",
+   "type": "vm",
+   "boundary": "prod-vpc",
+   "ring": "internet",
+   "ref": "vm:legacy-reporting"
+  },
+  {
+   "id": "ext:preview-env",
+   "name": "preview.dashilabs.example",
+   "type": "host",
+   "ring": "internet",
+   "ref": "ext:preview-env"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "f:build-cbom",
+   "name": "Build pipeline CBOM",
+   "class": "buildCbom",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "cluster"
+      ]
+     },
+     "at": "2026-11-29T08:00:00Z",
+     "aggregate": "complete"
+    },
+    {
+     "scope": {
+      "places": [
+       "ci:pipeline"
+      ]
+     },
+     "at": "2026-11-29T08:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  },
+  {
+   "id": "f:lb-vendor",
+   "name": "Load balancer vendor CBOM",
+   "class": "vendorCbom",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "lb:edge"
+      ]
+     },
+     "at": "2026-09-02T08:00:00Z",
+     "aggregate": "incomplete_third_party_only"
+    }
+   ]
+  },
+  {
+   "id": "f:sast",
+   "name": "Source cryptography analysis",
+   "class": "sourceAnalysis",
+   "vantage": "found",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "ns-checkout",
+       "ns-catalog"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete",
+     "states": [
+      "present"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:config",
+   "name": "Cloud configuration audit",
+   "class": "configurationAudit",
+   "vantage": "found",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "lb:edge",
+       "node:pe-4",
+       "bucket:invoices",
+       "bucket:exports"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete",
+     "states": [
+      "enabled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:kms",
+   "name": "Cloud key service inventory",
+   "class": "keyManagement",
+   "vantage": "held",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "ns-checkout",
+       "shared"
+      ]
+     },
+     "at": "2026-12-01T06:00:00Z",
+     "aggregate": "complete",
+     "types": [
+      "key"
+     ]
+    },
+    {
+     "scope": {
+      "places": [
+       "bucket:invoices",
+       "bucket:exports",
+       "lb:edge"
+      ]
+     },
+     "at": "2026-12-01T06:00:00Z",
+     "aggregate": "complete",
+     "types": [
+      "key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:certs",
+   "name": "Certificate inventory",
+   "class": "certificateInventory",
+   "vantage": "held",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "lb:edge"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete",
+     "types": [
+      "certificate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:secrets",
+   "name": "Pipeline secret store",
+   "class": "secretStore",
+   "vantage": "held",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "ci:pipeline"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "incomplete",
+     "types": [
+      "key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:scan",
+   "name": "Outside TLS scan",
+   "class": "networkObservation",
+   "vantage": "observed",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "lb:edge",
+       "vm:legacy-reporting",
+       "ext:preview-env"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  },
+  {
+   "id": "f:runtime",
+   "name": "Runtime cryptography tracing",
+   "class": "runtimeInstrumentation",
+   "vantage": "observed",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "ns-checkout"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "alg:aes-128-gcm",
+   "type": "algorithm",
+   "name": "AES-128-GCM",
+   "family": "AES",
+   "primitive": "ae",
+   "parameterSet": "128",
+   "bits": 128,
+   "mode": "gcm"
+  },
+  {
+   "id": "alg:sha-256",
+   "type": "algorithm",
+   "name": "SHA-256",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "parameterSet": "SHA-256",
+   "bits": 256
+  },
+  {
+   "id": "alg:aes-256-gcm",
+   "type": "algorithm",
+   "name": "AES-256-GCM",
+   "family": "AES",
+   "primitive": "ae",
+   "parameterSet": "256",
+   "bits": 256,
+   "mode": "gcm"
+  },
+  {
+   "id": "alg:sha-384",
+   "type": "algorithm",
+   "name": "SHA-384",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "parameterSet": "SHA-384",
+   "bits": 384
+  },
+  {
+   "id": "alg:x25519",
+   "type": "algorithm",
+   "name": "x25519",
+   "family": "ECDH",
+   "primitive": "key-agree",
+   "curve": "other/Curve25519",
+   "bits": 255
+  },
+  {
+   "id": "proto:tls13",
+   "type": "protocol",
+   "name": "TLS 1.3",
+   "protocol": "tls",
+   "version": "1.3",
+   "suites": [
+    {
+     "name": "TLS_AES_128_GCM_SHA256",
+     "algorithms": [
+      "alg:aes-128-gcm",
+      "alg:sha-256"
+     ]
+    },
+    {
+     "name": "TLS_AES_256_GCM_SHA384",
+     "algorithms": [
+      "alg:aes-256-gcm",
+      "alg:sha-384"
+     ]
+    }
+   ],
+   "algorithms": [
+    "alg:x25519"
+   ]
+  },
+  {
+   "id": "alg:rsa-4096-sig",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-SHA-256-4096",
+   "family": "RSASSA-PKCS1",
+   "primitive": "signature",
+   "parameterSet": "4096",
+   "bits": 4096
+  },
+  {
+   "id": "cert:pub-root",
+   "type": "certificate",
+   "name": "Example Public Root CA",
+   "subject": "CN=Example Public Root CA",
+   "issuer": "CN=Example Public Root CA",
+   "selfSigned": true,
+   "notBefore": "2018-01-01T00:00:00Z",
+   "notAfter": "2038-01-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-4096-sig",
+   "subjectKey": "key:pub-root",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0001"
+  },
+  {
+   "id": "key:pub-root",
+   "type": "key",
+   "name": "Example Public Root CA public key",
+   "material": "public-key",
+   "algorithm": "alg:rsa-4096-sig",
+   "bits": 4096,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0002"
+  },
+  {
+   "id": "cert:pub-int",
+   "type": "certificate",
+   "name": "Example Public Issuing CA 3",
+   "subject": "CN=Example Public Issuing CA 3",
+   "issuer": "CN=Example Public Root CA",
+   "issuerCert": "cert:pub-root",
+   "notBefore": "2023-03-01T00:00:00Z",
+   "notAfter": "2029-03-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-4096-sig",
+   "subjectKey": "key:pub-int",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0003"
+  },
+  {
+   "id": "alg:rsa-2048-sig",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-SHA-256-2048",
+   "family": "RSASSA-PKCS1",
+   "primitive": "signature",
+   "parameterSet": "2048",
+   "bits": 2048
+  },
+  {
+   "id": "key:pub-int",
+   "type": "key",
+   "name": "Example Public Issuing CA 3 public key",
+   "material": "public-key",
+   "algorithm": "alg:rsa-2048-sig",
+   "bits": 2048,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0004"
+  },
+  {
+   "id": "cert:edge",
+   "type": "certificate",
+   "name": "www.dashilabs.example",
+   "subject": "CN=www.dashilabs.example",
+   "issuer": "CN=Example Public Issuing CA 3",
+   "issuerCert": "cert:pub-int",
+   "notBefore": "2026-10-20T00:00:00Z",
+   "notAfter": "2027-01-18T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-2048-sig",
+   "subjectKey": "key:edge",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0005"
+  },
+  {
+   "id": "alg:ecdsa-p256",
+   "type": "algorithm",
+   "name": "ECDSA-P-256-SHA-256",
+   "family": "ECDSA",
+   "primitive": "signature",
+   "curve": "nist/P-256",
+   "bits": 256
+  },
+  {
+   "id": "key:edge",
+   "type": "key",
+   "name": "Edge TLS private key",
+   "material": "private-key",
+   "algorithm": "alg:ecdsa-p256",
+   "bits": 256,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0006",
+   "createdAt": "2026-10-20T00:00:00Z",
+   "expiresAt": "2027-01-18T00:00:00Z"
+  },
+  {
+   "id": "alg:ecdhe-p256",
+   "type": "algorithm",
+   "name": "ECDHE-P-256",
+   "family": "ECDH",
+   "primitive": "key-agree",
+   "curve": "nist/P-256",
+   "bits": 256
+  },
+  {
+   "id": "proto:tls12",
+   "type": "protocol",
+   "name": "TLS 1.2",
+   "protocol": "tls",
+   "version": "1.2",
+   "suites": [
+    {
+     "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+     "algorithms": [
+      "alg:ecdhe-p256",
+      "alg:rsa-2048-sig",
+      "alg:aes-128-gcm",
+      "alg:sha-256"
+     ]
+    },
+    {
+     "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+     "algorithms": [
+      "alg:ecdhe-p256",
+      "alg:rsa-2048-sig",
+      "alg:aes-256-gcm",
+      "alg:sha-384"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alg:rsa-2048-kt",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-2048",
+   "family": "RSAES-PKCS1",
+   "primitive": "pke",
+   "parameterSet": "2048",
+   "bits": 2048
+  },
+  {
+   "id": "alg:3des-cbc",
+   "type": "algorithm",
+   "name": "3DES-168-CBC",
+   "family": "3DES",
+   "primitive": "block-cipher",
+   "parameterSet": "168",
+   "bits": 168,
+   "mode": "cbc"
+  },
+  {
+   "id": "alg:sha-1",
+   "type": "algorithm",
+   "name": "SHA-1",
+   "family": "SHA-1",
+   "primitive": "hash",
+   "bits": 160
+  },
+  {
+   "id": "alg:aes-128-cbc",
+   "type": "algorithm",
+   "name": "AES-128-CBC",
+   "family": "AES",
+   "primitive": "block-cipher",
+   "parameterSet": "128",
+   "bits": 128,
+   "mode": "cbc"
+  },
+  {
+   "id": "proto:tls10-legacy",
+   "type": "protocol",
+   "name": "TLS 1.0 (legacy reporting)",
+   "protocol": "tls",
+   "version": "1.0",
+   "suites": [
+    {
+     "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+     "algorithms": [
+      "alg:rsa-2048-kt",
+      "alg:3des-cbc",
+      "alg:sha-1"
+     ]
+    },
+    {
+     "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+     "algorithms": [
+      "alg:rsa-2048-kt",
+      "alg:aes-128-cbc",
+      "alg:sha-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alg:rsa-1024-sig",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-SHA-1-1024",
+   "family": "RSASSA-PKCS1",
+   "primitive": "signature",
+   "parameterSet": "1024",
+   "bits": 1024
+  },
+  {
+   "id": "cert:legacy",
+   "type": "certificate",
+   "name": "reporting.internal (self-signed)",
+   "subject": "CN=reporting.internal",
+   "issuer": "CN=reporting.internal",
+   "selfSigned": true,
+   "notBefore": "2019-06-01T00:00:00Z",
+   "notAfter": "2024-06-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-1024-sig",
+   "subjectKey": "key:legacy",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0007"
+  },
+  {
+   "id": "key:legacy",
+   "type": "key",
+   "name": "Legacy reporting TLS private key",
+   "material": "private-key",
+   "algorithm": "alg:rsa-1024-sig",
+   "bits": 1024,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0008"
+  },
+  {
+   "id": "cert:preview",
+   "type": "certificate",
+   "name": "preview.dashilabs.example",
+   "subject": "CN=preview.dashilabs.example",
+   "issuer": "CN=Unrecognised Issuing CA",
+   "notBefore": "2026-08-01T00:00:00Z",
+   "notAfter": "2027-08-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-2048-sig",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0009"
+  },
+  {
+   "id": "key:jwt-signing",
+   "type": "key",
+   "name": "Session token signing key",
+   "material": "private-key",
+   "algorithm": "alg:rsa-2048-sig",
+   "bits": 2048,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0010",
+   "createdAt": "2024-02-10T00:00:00Z"
+  },
+  {
+   "id": "alg:md5",
+   "type": "algorithm",
+   "name": "MD5",
+   "family": "MD5",
+   "primitive": "hash",
+   "bits": 128
+  },
+  {
+   "id": "key:invoices-kek",
+   "type": "key",
+   "name": "Invoices bucket key",
+   "material": "secret-key",
+   "algorithm": "alg:aes-256-gcm",
+   "bits": 256,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0011",
+   "createdAt": "2026-03-01T00:00:00Z",
+   "expiresAt": "2027-03-01T00:00:00Z"
+  },
+  {
+   "id": "alg:rsa-oaep-2048",
+   "type": "algorithm",
+   "name": "RSA-OAEP-SHA-256-MGF1-2048",
+   "family": "RSAES-OAEP",
+   "primitive": "pke",
+   "parameterSet": "2048",
+   "bits": 2048
+  },
+  {
+   "id": "key:exports-wrap",
+   "type": "key",
+   "name": "Customer export wrapping key",
+   "material": "private-key",
+   "algorithm": "alg:rsa-oaep-2048",
+   "bits": 2048,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0012",
+   "createdAt": "2025-05-01T00:00:00Z"
+  },
+  {
+   "id": "key:ci-signing",
+   "type": "key",
+   "name": "Release signing key",
+   "material": "private-key",
+   "algorithm": "alg:ecdsa-p256",
+   "bits": 256,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0013",
+   "createdAt": "2025-01-15T00:00:00Z",
+   "ref": "key:ci-token"
+  }
+ ],
+ "uses": [
+  {
+   "id": "u:edge-tls13",
+   "place": "lb:edge",
+   "asset": "proto:tls13",
+   "with": [
+    "cert:edge"
+   ],
+   "purpose": "transport",
+   "protects": "Customer sessions",
+   "protectYears": 1
+  },
+  {
+   "id": "u:edge-tls12",
+   "place": "lb:edge",
+   "asset": "proto:tls12",
+   "with": [
+    "cert:edge"
+   ],
+   "purpose": "transport",
+   "protects": "Customer sessions",
+   "protectYears": 1
+  },
+  {
+   "id": "u:legacy-tls",
+   "place": "vm:legacy-reporting",
+   "asset": "proto:tls10-legacy",
+   "with": [
+    "cert:legacy"
+   ],
+   "purpose": "transport",
+   "protects": "Finance reports",
+   "protectYears": 7
+  },
+  {
+   "id": "u:preview-tls",
+   "place": "ext:preview-env",
+   "asset": "proto:tls12",
+   "with": [
+    "cert:preview"
+   ],
+   "purpose": "transport",
+   "protects": "Preview builds"
+  },
+  {
+   "id": "u:checkout-jwt",
+   "place": "deploy:checkout-api",
+   "asset": "key:jwt-signing",
+   "purpose": "signing",
+   "protects": "Session tokens",
+   "protectYears": 1
+  },
+  {
+   "id": "u:checkout-db-tls",
+   "place": "deploy:checkout-api",
+   "asset": "proto:tls13",
+   "purpose": "transport",
+   "protects": "Orders in transit",
+   "protectYears": 3
+  },
+  {
+   "id": "u:resizer-md5",
+   "place": "deploy:image-resizer",
+   "asset": "alg:md5",
+   "purpose": "integrity",
+   "protects": "Cache keys"
+  },
+  {
+   "id": "u:invoices-at-rest",
+   "place": "bucket:invoices",
+   "asset": "key:invoices-kek",
+   "purpose": "storage",
+   "protects": "Invoices",
+   "protectYears": 7
+  },
+  {
+   "id": "u:exports-envelope",
+   "place": "bucket:exports",
+   "asset": "key:exports-wrap",
+   "with": [
+    "alg:aes-256-gcm"
+   ],
+   "purpose": "storage",
+   "protects": "Customer data exports",
+   "protectYears": 10
+  },
+  {
+   "id": "u:ci-signing",
+   "place": "ci:pipeline",
+   "asset": "key:ci-signing",
+   "purpose": "signing",
+   "protects": "Release artefacts",
+   "protectYears": 5
+  }
+ ],
+ "claims": [
+  {
+   "subject": "u:edge-tls13",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:lb-vendor",
+   "observedAt": "2026-09-02T08:00:00Z"
+  },
+  {
+   "subject": "u:edge-tls13",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:config",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:edge-tls13",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:scan",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "port": 443
+   }
+  },
+  {
+   "subject": "key:edge",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:edge",
+   "attribute": "owner",
+   "value": "platform",
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:edge",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "cert:edge",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:edge",
+   "attribute": "owner",
+   "value": "platform",
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:edge",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-int",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-int",
+   "attribute": "owner",
+   "value": "Example Public CA",
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-int",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-root",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-root",
+   "attribute": "owner",
+   "value": "Example Public CA",
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "cert:pub-root",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:certs",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:edge-tls12",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:config",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:edge-tls12",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:scan",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "port": 443
+   }
+  },
+  {
+   "subject": "u:legacy-tls",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:scan",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "port": 8443
+   }
+  },
+  {
+   "subject": "u:preview-tls",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:scan",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "port": 443
+   }
+  },
+  {
+   "subject": "u:checkout-jwt",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "u:checkout-jwt",
+   "attribute": "present",
+   "value": true,
+   "feed": "f:sast",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "file": "config/keys/session.pem",
+    "line": 1
+   }
+  },
+  {
+   "subject": "u:checkout-jwt",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:runtime",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:checkout-db-tls",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "u:checkout-db-tls",
+   "attribute": "present",
+   "value": true,
+   "feed": "f:sast",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:checkout-db-tls",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:runtime",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:resizer-md5",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "u:resizer-md5",
+   "attribute": "present",
+   "value": false,
+   "feed": "f:sast",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:invoices-at-rest",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:config",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:invoices-at-rest",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "key:invoices-kek",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:invoices-kek",
+   "attribute": "owner",
+   "value": "finance-platform",
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:invoices-kek",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "u:exports-envelope",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "u:exports-envelope",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:config",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "key:exports-wrap",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:exports-wrap",
+   "attribute": "owner",
+   "value": "data-platform",
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:exports-wrap",
+   "attribute": "lifecycle",
+   "value": false,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "u:ci-signing",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:build-cbom",
+   "observedAt": "2026-11-29T08:00:00Z"
+  },
+  {
+   "subject": "key:ci-signing",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:ci-signing",
+   "attribute": "owner",
+   "value": "platform",
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "key:ci-signing",
+   "attribute": "owner",
+   "value": "release-engineering",
+   "feed": "f:secrets",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "key:ci-signing",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:kms",
+   "observedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "subject": "u:ci-signing",
+   "attribute": "present",
+   "value": true,
+   "feed": "f:secrets",
+   "observedAt": "2026-11-30T08:00:00Z"
+  }
+ ],
+ "adjudications": []
+}

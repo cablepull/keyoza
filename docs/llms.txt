@@ -1,0 +1,33 @@
+# Keyoza
+
+> A front end for a cryptography bill of materials (CBOM). It answers "what cryptography do we depend on, where is it, and how do we know?" by reconciling what is declared, found, held and observed, and by showing where sources disagree and where nobody looked. It reads one JSON dataset, collects nothing, never carries secrets, and takes every verdict from a named, dated policy profile loaded as data. JavaScript and WebAssembly engines give the same answers. Copyright (c) 2026 Mehmet Yilmaz, PolyForm Noncommercial License 1.0.0.
+
+Three rules: a missing claim is "unknown", never "no" (only a look with aggregate "complete" proves absence); declared, present, enabled and observed are four separate facts; no secret goes in a dataset.
+
+## Start here
+
+- [Guide for language models](https://cablepull.github.io/keyoza/LLM-GUIDE.md): build a dataset, read an analysis, explain a finding, mistakes to avoid
+- [Input contract](https://cablepull.github.io/keyoza/INPUT-CONTRACT.md): every field of the dataset
+- [JSON schema](https://cablepull.github.io/keyoza/dataset.schema.json): generated from the engine
+- [Ontology, machine-readable](https://cablepull.github.io/keyoza/ontology.json): every vocabulary and the sentence for every kind, reason and state
+
+## Reference
+
+- [Ontology](https://cablepull.github.io/keyoza/ONTOLOGY.md): every concept and word
+- [CycloneDX mapping](https://cablepull.github.io/keyoza/CYCLONEDX.md): reading and writing CycloneDX 1.7 CBOMs, field by field
+- [Interactions](https://cablepull.github.io/keyoza/INTERACTIONS.md): UML in Mermaid
+- [Decisions](https://cablepull.github.io/keyoza/adr/README.md): architecture decision records
+- [Verification](https://cablepull.github.io/keyoza/VERIFICATION.md): what was checked against what, and what was not
+- [Releases](https://cablepull.github.io/keyoza/releases.json): versions and the commit hash to pin on the CDN
+- [Policy profiles](https://github.com/cablepull/keyoza/tree/main/profiles): NIST SP 800-131A Rev. 2, NIST IR 8547, NSA CNSA 2.0, BSI TR-02102-1
+
+## Skills
+
+- [keyoza](https://github.com/cablepull/keyoza/blob/main/skills/keyoza/SKILL.md): get the most out of the library
+- [keyoza-family](https://github.com/cablepull/keyoza/blob/main/skills/keyoza-family/SKILL.md): use it with Topoyaki, Whoamami, Koveraage and Tempora through shared ids
+
+## Examples
+
+- [The four example environments, in numbers](https://cablepull.github.io/keyoza/EXAMPLES.md)
+- [Example datasets](https://github.com/cablepull/keyoza/tree/main/examples/data): Dashi Labs, Miso Mutual, Umami Assist, Tamago Water. All contrived.
+- [The app](https://cablepull.github.io/keyoza/app/)

@@ -1,0 +1,19 @@
+{
+  "name": "keyoza",
+  "version": "0.1.0",
+  "description": "What cryptography do we depend on, where is it, and how do we know? A cryptography bill of materials reconciled across what is declared, found, held and observed.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Mehmet Yilmaz",
+  "homepage": "https://cablepull.github.io/keyoza/",
+  "repository": "github:cablepull/keyoza",
+  "scripts": {
+    "examples": "node examples/generate.mjs",
+    "schema": "node tools/schema.mjs",
+    "names": "node tools/check-names.mjs",
+    "wasm": "cd wasm && cargo build --release --target wasm32-unknown-unknown",
+    "build": "node build.mjs",
+    "test": "node test/conformance.mjs && node test/cyclonedx.mjs",
+    "test:update": "node test/conformance.mjs --update"
+  }
+}

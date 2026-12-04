@@ -1,0 +1,712 @@
+{
+ "keyoza": "1",
+ "meta": {
+  "id": "tamago-water",
+  "title": "Tamago Water: treatment plant",
+  "description": "Controllers that will run for twenty years on the firmware signature they shipped with, vendor declarations nothing on site can confirm, and a safety system nobody has looked at.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments and intrusions behave are intended.",
+  "staleDays": 30,
+  "horizonDays": 365,
+  "profiles": [
+   "nist-sp800-131a-r2",
+   "nist-ir-8547",
+   "nsa-cnsa-2.0",
+   "bsi-tr-02102-1"
+  ],
+  "pivots": [
+   {
+    "family": "topoyaki",
+    "on": "place",
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=tamago-water&select={ref}"
+   },
+   {
+    "family": "koveraage",
+    "on": "place",
+    "label": "Open in Koveraage",
+    "template": "https://cablepull.github.io/koveraage/app/#example=tamago-water&view=rings&select={ref}"
+   },
+   {
+    "family": "whoamami",
+    "on": "asset",
+    "label": "Open in Whoamami",
+    "template": "https://cablepull.github.io/whoamami/app/#example=tamago-water&select={ref}"
+   }
+  ]
+ },
+ "reference": {
+  "algorithms": "CycloneDX cryptography registry (schema/cryptography-defs.json, lastUpdated 2026-02-24)",
+  "cipherSuites": "IANA TLS Cipher Suites registry (last updated 2026-11-05)",
+  "rings": "Koveraage core rings, network axis"
+ },
+ "rings": [
+  {
+   "id": "internet",
+   "name": "Internet",
+   "axis": "network",
+   "rank": 0,
+   "source": "koveraage"
+  },
+  {
+   "id": "partner",
+   "name": "Partner or vendor connection",
+   "axis": "network",
+   "rank": 1,
+   "source": "koveraage"
+  },
+  {
+   "id": "foothold",
+   "name": "From a compromised workstation",
+   "axis": "network",
+   "rank": 2,
+   "source": "koveraage"
+  },
+  {
+   "id": "internal",
+   "name": "Internal servers only",
+   "axis": "network",
+   "rank": 3,
+   "source": "koveraage"
+  },
+  {
+   "id": "isolated",
+   "name": "Isolated segment",
+   "axis": "network",
+   "rank": 4,
+   "source": "koveraage"
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "vendor",
+   "name": "Vendor support"
+  },
+  {
+   "id": "it",
+   "name": "Level 4: business network"
+  },
+  {
+   "id": "otdmz",
+   "name": "Level 3.5: plant perimeter"
+  },
+  {
+   "id": "ops",
+   "name": "Level 3: operations"
+  },
+  {
+   "id": "control",
+   "name": "Level 2: supervisory control"
+  },
+  {
+   "id": "field",
+   "name": "Level 1: controllers"
+  },
+  {
+   "id": "dosing",
+   "name": "Chemical dosing",
+   "parent": "field"
+  },
+  {
+   "id": "filtration",
+   "name": "Filtration",
+   "parent": "field"
+  },
+  {
+   "id": "sis",
+   "name": "Safety system",
+   "parent": "field"
+  }
+ ],
+ "places": [
+  {
+   "id": "gw:remote",
+   "name": "Remote access gateway",
+   "type": "gateway",
+   "boundary": "otdmz",
+   "ring": "partner",
+   "ref": "gw:remote"
+  },
+  {
+   "id": "srv:patch",
+   "name": "Patch relay",
+   "type": "server",
+   "boundary": "otdmz",
+   "ring": "partner",
+   "ref": "srv:patch"
+  },
+  {
+   "id": "srv:scada",
+   "name": "SCADA server",
+   "type": "server",
+   "boundary": "ops",
+   "ring": "internal",
+   "ref": "srv:scada"
+  },
+  {
+   "id": "wks:eng",
+   "name": "Engineering workstation",
+   "type": "workstation",
+   "boundary": "control",
+   "ring": "foothold",
+   "ref": "wks:eng"
+  },
+  {
+   "id": "hmi:2",
+   "name": "Operator station 2",
+   "type": "hmi",
+   "boundary": "control",
+   "ring": "internal",
+   "ref": "hmi:2"
+  },
+  {
+   "id": "plc:dosing-1",
+   "name": "Chlorine dosing controller 1",
+   "type": "plc",
+   "boundary": "dosing",
+   "ring": "isolated",
+   "ref": "plc:dosing-1"
+  },
+  {
+   "id": "plc:dosing-2",
+   "name": "Chlorine dosing controller 2",
+   "type": "plc",
+   "boundary": "dosing",
+   "ring": "isolated",
+   "ref": "plc:dosing-2"
+  },
+  {
+   "id": "dev:modem",
+   "name": "Cellular modem",
+   "type": "device",
+   "boundary": "dosing",
+   "ring": "internet",
+   "ref": "dev:modem"
+  },
+  {
+   "id": "plc:old-filter",
+   "name": "Filter bed controller 4 (retired)",
+   "type": "plc",
+   "boundary": "filtration",
+   "ring": "isolated",
+   "ref": "plc:old-filter"
+  },
+  {
+   "id": "plc:sis",
+   "name": "Safety controller",
+   "type": "plc",
+   "boundary": "sis",
+   "ring": "isolated",
+   "ref": "plc:sis"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "f:plc-vendor",
+   "name": "Controller vendor CBOM",
+   "class": "vendorCbom",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "dosing"
+      ]
+     },
+     "at": "2025-03-10T08:00:00Z",
+     "aggregate": "incomplete_third_party_proprietary_only"
+    }
+   ]
+  },
+  {
+   "id": "f:gw-vendor",
+   "name": "Gateway vendor CBOM",
+   "class": "vendorCbom",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "gw:remote"
+      ]
+     },
+     "at": "2026-08-12T08:00:00Z",
+     "aggregate": "incomplete_third_party_only"
+    }
+   ]
+  },
+  {
+   "id": "f:walkdown",
+   "name": "Plant asset walkdown",
+   "class": "declaredRecord",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "ops",
+       "control"
+      ]
+     },
+     "at": "2026-09-30T08:00:00Z",
+     "aggregate": "not_specified"
+    }
+   ]
+  },
+  {
+   "id": "f:config",
+   "name": "Perimeter configuration audit",
+   "class": "configurationAudit",
+   "vantage": "found",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "gw:remote",
+       "srv:patch"
+      ]
+     },
+     "at": "2026-11-15T08:00:00Z",
+     "aggregate": "complete",
+     "states": [
+      "enabled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:passive",
+   "name": "Passive plant network monitor",
+   "class": "networkObservation",
+   "vantage": "observed",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "ops",
+       "control"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "complete"
+    },
+    {
+     "scope": {
+      "boundaries": [
+       "dosing"
+      ]
+     },
+     "at": "2026-11-30T08:00:00Z",
+     "aggregate": "incomplete"
+    }
+   ]
+  },
+  {
+   "id": "f:outside",
+   "name": "Outside scan of cellular ranges",
+   "class": "networkObservation",
+   "vantage": "observed",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "dev:modem"
+      ]
+     },
+     "at": "2026-11-22T08:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "alg:ecdhe-p256",
+   "type": "algorithm",
+   "name": "ECDHE-P-256",
+   "family": "ECDH",
+   "primitive": "key-agree",
+   "curve": "nist/P-256",
+   "bits": 256
+  },
+  {
+   "id": "alg:aes-256-gcm",
+   "type": "algorithm",
+   "name": "AES-256-GCM",
+   "family": "AES",
+   "primitive": "ae",
+   "parameterSet": "256",
+   "bits": 256,
+   "mode": "gcm"
+  },
+  {
+   "id": "alg:sha-384",
+   "type": "algorithm",
+   "name": "SHA-384",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "parameterSet": "SHA-384",
+   "bits": 384
+  },
+  {
+   "id": "alg:rsa-2048-sig",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-SHA-256-2048",
+   "family": "RSASSA-PKCS1",
+   "primitive": "signature",
+   "parameterSet": "2048",
+   "bits": 2048
+  },
+  {
+   "id": "proto:ike",
+   "type": "protocol",
+   "name": "IKEv2",
+   "protocol": "ike",
+   "version": "2",
+   "algorithms": [
+    "alg:ecdhe-p256",
+    "alg:aes-256-gcm",
+    "alg:sha-384",
+    "alg:rsa-2048-sig"
+   ]
+  },
+  {
+   "id": "cert:gw",
+   "type": "certificate",
+   "name": "remote.tamagowater.example",
+   "subject": "CN=remote.tamagowater.example",
+   "issuer": "CN=Gateway Vendor Device CA",
+   "notBefore": "2024-01-01T00:00:00Z",
+   "notAfter": "2034-01-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-2048-sig",
+   "subjectKey": "key:gw",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0060"
+  },
+  {
+   "id": "key:gw",
+   "type": "key",
+   "name": "Gateway device private key",
+   "material": "private-key",
+   "algorithm": "alg:rsa-2048-sig",
+   "bits": 2048,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0061"
+  },
+  {
+   "id": "alg:rsa-1024-sig",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-SHA-1-1024",
+   "family": "RSASSA-PKCS1",
+   "primitive": "signature",
+   "parameterSet": "1024",
+   "bits": 1024
+  },
+  {
+   "id": "key:fw-verify",
+   "type": "key",
+   "name": "Controller firmware verification key",
+   "material": "public-key",
+   "algorithm": "alg:rsa-1024-sig",
+   "bits": 1024,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0062",
+   "createdAt": "2014-07-01T00:00:00Z"
+  },
+  {
+   "id": "alg:lms",
+   "type": "algorithm",
+   "name": "LMS-SHA-256/192",
+   "family": "LMS",
+   "primitive": "signature",
+   "parameterSet": "LMS-SHA-256/192"
+  },
+  {
+   "id": "key:fw-lms",
+   "type": "key",
+   "name": "Next-generation firmware verification key",
+   "material": "public-key",
+   "algorithm": "alg:lms",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0063"
+  },
+  {
+   "id": "alg:aes-128-gcm",
+   "type": "algorithm",
+   "name": "AES-128-GCM",
+   "family": "AES",
+   "primitive": "ae",
+   "parameterSet": "128",
+   "bits": 128,
+   "mode": "gcm"
+  },
+  {
+   "id": "alg:sha-256",
+   "type": "algorithm",
+   "name": "SHA-256",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "parameterSet": "SHA-256",
+   "bits": 256
+  },
+  {
+   "id": "proto:tls12",
+   "type": "protocol",
+   "name": "TLS 1.2",
+   "protocol": "tls",
+   "version": "1.2",
+   "suites": [
+    {
+     "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+     "algorithms": [
+      "alg:ecdhe-p256",
+      "alg:rsa-2048-sig",
+      "alg:aes-128-gcm",
+      "alg:sha-256"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cert:scada",
+   "type": "certificate",
+   "name": "scada01 (self-signed)",
+   "subject": "CN=scada01",
+   "issuer": "CN=scada01",
+   "selfSigned": true,
+   "notBefore": "2021-10-01T00:00:00Z",
+   "notAfter": "2026-10-01T00:00:00Z",
+   "signatureAlgorithm": "alg:rsa-2048-sig",
+   "subjectKey": "key:scada",
+   "fingerprint": "EXAMPLE-FINGERPRINT-0064"
+  },
+  {
+   "id": "key:scada",
+   "type": "key",
+   "name": "SCADA server private key",
+   "material": "private-key",
+   "algorithm": "alg:rsa-2048-sig",
+   "bits": 2048,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0065"
+  },
+  {
+   "id": "alg:rsa-2048-kt",
+   "type": "algorithm",
+   "name": "RSA-PKCS1-1.5-2048",
+   "family": "RSAES-PKCS1",
+   "primitive": "pke",
+   "parameterSet": "2048",
+   "bits": 2048
+  },
+  {
+   "id": "alg:3des-cbc",
+   "type": "algorithm",
+   "name": "3DES-168-CBC",
+   "family": "3DES",
+   "primitive": "block-cipher",
+   "parameterSet": "168",
+   "bits": 168,
+   "mode": "cbc"
+  },
+  {
+   "id": "alg:sha-1",
+   "type": "algorithm",
+   "name": "SHA-1",
+   "family": "SHA-1",
+   "primitive": "hash",
+   "bits": 160
+  },
+  {
+   "id": "proto:tls10-modem",
+   "type": "protocol",
+   "name": "TLS 1.0 (modem management)",
+   "protocol": "tls",
+   "version": "1.0",
+   "suites": [
+    {
+     "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+     "algorithms": [
+      "alg:rsa-2048-kt",
+      "alg:3des-cbc",
+      "alg:sha-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alg:ecdsa-p256",
+   "type": "algorithm",
+   "name": "ECDSA-P-256-SHA-256",
+   "family": "ECDSA",
+   "primitive": "signature",
+   "curve": "nist/P-256",
+   "bits": 256
+  },
+  {
+   "id": "key:project-signing",
+   "type": "key",
+   "name": "Controller project signing key",
+   "material": "private-key",
+   "algorithm": "alg:ecdsa-p256",
+   "bits": 256,
+   "fingerprint": "EXAMPLE-FINGERPRINT-0066"
+  }
+ ],
+ "uses": [
+  {
+   "id": "u:remote-ike",
+   "place": "gw:remote",
+   "asset": "proto:ike",
+   "with": [
+    "cert:gw"
+   ],
+   "purpose": "transport",
+   "protects": "Vendor and operator remote sessions",
+   "protectYears": 15
+  },
+  {
+   "id": "u:plc1-firmware",
+   "place": "plc:dosing-1",
+   "asset": "key:fw-verify",
+   "purpose": "integrity",
+   "protects": "What runs on the dosing controller",
+   "protectYears": 20
+  },
+  {
+   "id": "u:plc2-firmware",
+   "place": "plc:dosing-2",
+   "asset": "key:fw-verify",
+   "purpose": "integrity",
+   "protects": "What runs on the dosing controller",
+   "protectYears": 20
+  },
+  {
+   "id": "u:plc2-firmware-lms",
+   "place": "plc:dosing-2",
+   "asset": "key:fw-lms",
+   "purpose": "integrity",
+   "protects": "What runs on the dosing controller",
+   "protectYears": 20
+  },
+  {
+   "id": "u:scada-tls",
+   "place": "srv:scada",
+   "asset": "proto:tls12",
+   "with": [
+    "cert:scada"
+   ],
+   "purpose": "transport",
+   "protects": "Operator commands and process values",
+   "protectYears": 5
+  },
+  {
+   "id": "u:hmi-tls",
+   "place": "hmi:2",
+   "asset": "proto:tls12",
+   "with": [
+    "cert:scada"
+   ],
+   "purpose": "transport",
+   "protects": "Operator commands and process values",
+   "protectYears": 5
+  },
+  {
+   "id": "u:modem-mgmt",
+   "place": "dev:modem",
+   "asset": "proto:tls10-modem",
+   "purpose": "transport",
+   "protects": "A route to the dosing controllers",
+   "protectYears": 15
+  },
+  {
+   "id": "u:eng-project-signing",
+   "place": "wks:eng",
+   "asset": "key:project-signing",
+   "purpose": "signing",
+   "protects": "Controller logic downloads",
+   "protectYears": 20
+  }
+ ],
+ "claims": [
+  {
+   "subject": "u:remote-ike",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:gw-vendor",
+   "observedAt": "2026-08-12T08:00:00Z"
+  },
+  {
+   "subject": "u:remote-ike",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:config",
+   "observedAt": "2026-11-15T08:00:00Z"
+  },
+  {
+   "subject": "u:plc1-firmware",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:plc-vendor",
+   "observedAt": "2025-03-10T08:00:00Z"
+  },
+  {
+   "subject": "u:plc2-firmware",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:plc-vendor",
+   "observedAt": "2025-03-10T08:00:00Z"
+  },
+  {
+   "subject": "u:plc1-firmware",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:passive",
+   "observedAt": "2026-11-30T08:00:00Z",
+   "evidence": {
+    "note": "firmware download seen during maintenance"
+   }
+  },
+  {
+   "subject": "u:plc2-firmware-lms",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:plc-vendor",
+   "observedAt": "2025-03-10T08:00:00Z"
+  },
+  {
+   "subject": "u:scada-tls",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:walkdown",
+   "observedAt": "2026-09-30T08:00:00Z"
+  },
+  {
+   "subject": "u:scada-tls",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:passive",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:hmi-tls",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:passive",
+   "observedAt": "2026-11-30T08:00:00Z"
+  },
+  {
+   "subject": "u:modem-mgmt",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:outside",
+   "observedAt": "2026-11-22T08:00:00Z",
+   "evidence": {
+    "port": 443
+   }
+  },
+  {
+   "subject": "u:eng-project-signing",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:walkdown",
+   "observedAt": "2026-09-30T08:00:00Z"
+  }
+ ],
+ "adjudications": []
+}

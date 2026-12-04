@@ -1,0 +1,131 @@
+{
+ "id": "nsa-cnsa-2.0",
+ "name": "NSA CNSA 2.0",
+ "publisher": "National Security Agency",
+ "document": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ",
+ "version": "2.1",
+ "published": "2024-12",
+ "checkedAt": "2026-12-03",
+ "checkedAgainst": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+ "licence": "Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/keyoza. The rules restate a published document; the document belongs to its publisher.",
+ "note": "CNSA 2.0 is written for United States National Security Systems. The suite table gives what is approved. The FAQ says \"by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted\", carried here as from 2032-01-01. Rules marked inferred apply that sentence to algorithms the FAQ does not list one by one. How checked: read from the publisher's PDF through a model-written extract; not compared line by line by a person.",
+ "rules": [
+  {
+   "id": "aes-256",
+   "status": "acceptable",
+   "term": "AES with 256-bit keys for all classification levels",
+   "source": "CNSA 2.0 table",
+   "match": {
+    "families": [
+     "AES"
+    ],
+    "bitsAtLeast": 256
+   }
+  },
+  {
+   "id": "ml-kem-1024",
+   "status": "acceptable",
+   "term": "ML-KEM-1024 for all classification levels",
+   "source": "CNSA 2.0 table",
+   "match": {
+    "families": [
+     "ML-KEM"
+    ],
+    "parameterSets": [
+     "ML-KEM-1024"
+    ]
+   }
+  },
+  {
+   "id": "ml-dsa-87",
+   "status": "acceptable",
+   "term": "ML-DSA-87 for all classification levels",
+   "source": "CNSA 2.0 table",
+   "match": {
+    "families": [
+     "ML-DSA"
+    ],
+    "parameterSets": [
+     "ML-DSA-87"
+    ]
+   }
+  },
+  {
+   "id": "sha-384-512",
+   "status": "acceptable",
+   "term": "SHA-384 or SHA-512 for all classification levels",
+   "source": "CNSA 2.0 table",
+   "match": {
+    "families": [
+     "SHA-2"
+    ],
+    "parameterSets": [
+     "SHA-384",
+     "SHA-512"
+    ]
+   }
+  },
+  {
+   "id": "lms-xmss",
+   "status": "acceptable",
+   "term": "approved for signing firmware and software; all parameters approved",
+   "source": "CNSA 2.0 table",
+   "match": {
+    "families": [
+     "LMS",
+     "XMSS"
+    ]
+   }
+  },
+  {
+   "id": "slh-dsa",
+   "status": "disallowed",
+   "term": "not part of CNSA and not approved for any use in NSS",
+   "source": "FAQ: Can I use SLH-DSA (aka SPHINCS+) to sign software?",
+   "match": {
+    "families": [
+     "SLH-DSA"
+    ]
+   }
+  },
+  {
+   "id": "classical-public-key",
+   "status": "disallowed",
+   "term": "not a CNSA 2.0 algorithm once CNSA 2.0 algorithms are mandated",
+   "source": "FAQ: What timeframe information can NSA provide for adoption of CNSA 2.0?",
+   "match": {
+    "families": [
+     "ECDSA",
+     "EdDSA",
+     "ECDH",
+     "FFDH",
+     "MQV",
+     "DSA",
+     "RSASSA-PKCS1",
+     "RSASSA-PSS",
+     "RSA-X931",
+     "RSAES-PKCS1",
+     "RSAES-OAEP"
+    ]
+   },
+   "from": "2032-01-01T00:00:00Z",
+   "checked": "inferred",
+   "note": "Inferred. The FAQ says RSA and elliptic curve cryptography need to be replaced and that any use of CNSA 1.0 algorithms must transition; it does not list these families one by one."
+  },
+  {
+   "id": "aes-short",
+   "status": "disallowed",
+   "term": "not a CNSA 2.0 parameter once CNSA 2.0 algorithms are mandated",
+   "source": "FAQ: What timeframe information can NSA provide for adoption of CNSA 2.0?",
+   "match": {
+    "families": [
+     "AES"
+    ],
+    "bitsBelow": 256
+   },
+   "from": "2032-01-01T00:00:00Z",
+   "checked": "inferred",
+   "note": "Inferred. The table lists 256-bit keys only; the FAQ does not speak about shorter AES keys."
+  }
+ ]
+}

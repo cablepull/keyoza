@@ -1,0 +1,78 @@
+{
+ "id": "bsi-tr-02102-1",
+ "name": "BSI TR-02102-1",
+ "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+ "document": "Cryptographic Mechanisms: Recommendations and Key Lengths",
+ "version": "2026-01",
+ "published": "2026-01-23",
+ "checkedAt": "2026-12-03",
+ "checkedAgainst": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf",
+ "licence": "Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/keyoza. The rules restate a published document; the document belongs to its publisher.",
+ "note": "NOT CHECKED AGAINST THE GUIDELINE ITSELF. Only the publisher's download page could be read (version, date and the Classic McEliece notice). The body of the PDF could not be fetched, so every other rule comes from one secondary report, https://postquantum.com/security-pqc/bsi-tr-02102-cryptographic-guideline-update/ (2026-02-11), and has no section number. Key lengths, curves, hash functions and parameter sets are not in this profile at all. Treat it as a placeholder until someone reads the PDF. The guideline recommends; it does not prohibit. \"No longer recommended\" is carried as deprecated.",
+ "rules": [
+  {
+   "id": "classical-ke",
+   "status": "deprecated",
+   "term": "classical asymmetric key agreement used on its own is no longer recommended after December 31, 2031",
+   "source": "secondary report; section not known",
+   "match": {
+    "families": [
+     "ECDH",
+     "FFDH",
+     "MQV",
+     "RSAES-PKCS1",
+     "RSAES-OAEP"
+    ]
+   },
+   "from": "2032-01-01T00:00:00Z",
+   "checked": "secondary"
+  },
+  {
+   "id": "classical-sig",
+   "status": "deprecated",
+   "term": "classical signature mechanisms used on their own are no longer recommended after December 31, 2035",
+   "source": "secondary report; section not known",
+   "match": {
+    "families": [
+     "ECDSA",
+     "EdDSA",
+     "DSA",
+     "RSASSA-PKCS1",
+     "RSASSA-PSS",
+     "RSA-X931"
+    ]
+   },
+   "from": "2036-01-01T00:00:00Z",
+   "checked": "secondary"
+  },
+  {
+   "id": "pq",
+   "status": "acceptable",
+   "term": "named as a recommended post-quantum mechanism, in hybrid use",
+   "source": "secondary report; section not known",
+   "match": {
+    "families": [
+     "ML-KEM",
+     "FrodoKEM",
+     "ML-DSA",
+     "SLH-DSA",
+     "XMSS",
+     "LMS"
+    ]
+   },
+   "checked": "secondary"
+  },
+  {
+   "id": "classic-mceliece",
+   "status": "deprecated",
+   "term": "should no longer be used for new developments at this time",
+   "source": "publisher's download page for TR-02102-1, notice on Classic McEliece",
+   "match": {
+    "families": [
+     "Classic-McEliece"
+    ]
+   },
+   "checked": "primary"
+  }
+ ]
+}

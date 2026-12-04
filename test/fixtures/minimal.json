@@ -1,0 +1,14 @@
+{
+ "keyoza": "1",
+ "meta": {
+  "id": "minimal",
+  "asOf": "2026-12-01T12:00:00Z"
+ },
+ "places": [
+  {
+   "id": "p"
+  }
+ ],
+ "feeds": [],
+ "assets": []
+}

@@ -1,0 +1,259 @@
+{
+ "id": "nist-sp800-131a-r2",
+ "name": "NIST SP 800-131A Rev. 2",
+ "publisher": "National Institute of Standards and Technology",
+ "document": "Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+ "version": "Revision 2",
+ "published": "2019-03-21",
+ "checkedAt": "2026-12-03",
+ "checkedAgainst": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+ "licence": "Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/keyoza. The rules restate a published document; the document belongs to its publisher.",
+ "note": "Final since March 2019. A Revision 3 initial public draft (October 2024) exists; the page for Rev. 2 did not show it as final on the day checked, so this profile is Rev. 2. Statuses are for applying protection; where the document allows legacy use to process already protected data, the term says so. How checked: read from the publisher's PDF through a model-written extract; not compared line by line by a person.",
+ "rules": [
+  {
+   "id": "tdea-deprecated",
+   "status": "deprecated",
+   "term": "deprecated through December 31, 2023 (three-key TDEA encryption)",
+   "source": "Section 2, Table 1",
+   "match": {
+    "families": [
+     "3DES"
+    ]
+   },
+   "until": "2024-01-01T00:00:00Z",
+   "note": "Two-key TDEA encryption was already disallowed; this rule does not tell the two apart."
+  },
+  {
+   "id": "tdea-disallowed",
+   "status": "disallowed",
+   "term": "disallowed for encryption after December 31, 2023; legacy use for decryption",
+   "source": "Section 2, Table 1",
+   "match": {
+    "families": [
+     "3DES"
+    ]
+   },
+   "from": "2024-01-01T00:00:00Z"
+  },
+  {
+   "id": "skipjack",
+   "status": "disallowed",
+   "term": "disallowed for encryption; legacy use for decryption",
+   "source": "Section 2, Table 1",
+   "match": {
+    "families": [
+     "Skipjack"
+    ]
+   }
+  },
+  {
+   "id": "aes",
+   "status": "acceptable",
+   "term": "acceptable",
+   "source": "Section 2, Table 1",
+   "match": {
+    "families": [
+     "AES"
+    ]
+   }
+  },
+  {
+   "id": "rsa-sig-short",
+   "status": "disallowed",
+   "term": "disallowed for signature generation when len(n) < 2048; legacy use for verification when 1024 <= len(n) < 2048",
+   "source": "Section 3, Table 2",
+   "match": {
+    "families": [
+     "RSASSA-PKCS1",
+     "RSASSA-PSS",
+     "RSA-X931"
+    ],
+    "bitsBelow": 2048
+   }
+  },
+  {
+   "id": "rsa-sig",
+   "status": "acceptable",
+   "term": "acceptable when len(n) >= 2048",
+   "source": "Section 3, Table 2",
+   "match": {
+    "families": [
+     "RSASSA-PKCS1",
+     "RSASSA-PSS",
+     "RSA-X931"
+    ],
+    "bitsAtLeast": 2048
+   }
+  },
+  {
+   "id": "ec-sig-short",
+   "status": "disallowed",
+   "term": "disallowed for signature generation when len(n) < 224; legacy use for verification when 160 <= len(n) < 224",
+   "source": "Section 3, Table 2",
+   "match": {
+    "families": [
+     "ECDSA",
+     "EdDSA"
+    ],
+    "bitsBelow": 224
+   }
+  },
+  {
+   "id": "ec-sig",
+   "status": "acceptable",
+   "term": "acceptable when len(n) >= 224",
+   "source": "Section 3, Table 2",
+   "match": {
+    "families": [
+     "ECDSA",
+     "EdDSA"
+    ],
+    "bitsAtLeast": 224
+   }
+  },
+  {
+   "id": "dsa-short",
+   "status": "disallowed",
+   "term": "disallowed for signature generation below (L, N) = (2048, 224)",
+   "source": "Section 3, Table 2",
+   "match": {
+    "families": [
+     "DSA"
+    ],
+    "bitsBelow": 2048
+   }
+  },
+  {
+   "id": "ffdh-short",
+   "status": "disallowed",
+   "term": "disallowed below 112 bits of security strength",
+   "source": "Section 5, Table 4",
+   "match": {
+    "families": [
+     "FFDH",
+     "MQV"
+    ],
+    "bitsBelow": 2048
+   }
+  },
+  {
+   "id": "ffdh",
+   "status": "acceptable",
+   "term": "acceptable at 112 bits of security strength or more",
+   "source": "Section 5, Table 4",
+   "match": {
+    "families": [
+     "FFDH"
+    ],
+    "bitsAtLeast": 2048
+   }
+  },
+  {
+   "id": "ecdh-short",
+   "status": "disallowed",
+   "term": "disallowed when len(n) < 224",
+   "source": "Section 5, Table 4",
+   "match": {
+    "families": [
+     "ECDH"
+    ],
+    "bitsBelow": 224
+   }
+  },
+  {
+   "id": "ecdh",
+   "status": "acceptable",
+   "term": "acceptable when len(n) >= 224, on the specified curves",
+   "source": "Section 5, Table 4",
+   "match": {
+    "families": [
+     "ECDH"
+    ],
+    "bitsAtLeast": 224
+   }
+  },
+  {
+   "id": "rsa-ke-short",
+   "status": "disallowed",
+   "term": "disallowed when len(n) < 2048",
+   "source": "Section 6, Table 5",
+   "match": {
+    "families": [
+     "RSAES-PKCS1",
+     "RSAES-OAEP"
+    ],
+    "bitsBelow": 2048
+   }
+  },
+  {
+   "id": "rsa-pkcs1-ke",
+   "status": "disallowed",
+   "term": "PKCS#1 v1.5 padding for key transport: disallowed after December 31, 2023",
+   "source": "Section 6, Table 5",
+   "match": {
+    "families": [
+     "RSAES-PKCS1"
+    ]
+   },
+   "from": "2024-01-01T00:00:00Z"
+  },
+  {
+   "id": "rsa-oaep",
+   "status": "acceptable",
+   "term": "acceptable when len(n) >= 2048",
+   "source": "Section 6, Table 5",
+   "match": {
+    "families": [
+     "RSAES-OAEP"
+    ],
+    "bitsAtLeast": 2048
+   }
+  },
+  {
+   "id": "sha1",
+   "status": "legacy",
+   "term": "disallowed for digital signature generation; legacy use for signature verification; acceptable where collision resistance is not required",
+   "source": "Section 9, Table 8",
+   "match": {
+    "families": [
+     "SHA-1"
+    ]
+   },
+   "note": "A rule cannot see what a hash is used for. Keyoza shows the cautious reading; the term carries all three."
+  },
+  {
+   "id": "sha2",
+   "status": "acceptable",
+   "term": "acceptable for all hash function applications",
+   "source": "Section 9, Table 8",
+   "match": {
+    "families": [
+     "SHA-2"
+    ]
+   }
+  },
+  {
+   "id": "sha3",
+   "status": "acceptable",
+   "term": "acceptable for all hash function applications",
+   "source": "Section 9, Table 8",
+   "match": {
+    "families": [
+     "SHA-3"
+    ]
+   }
+  },
+  {
+   "id": "hmac-short",
+   "status": "disallowed",
+   "term": "disallowed for MAC generation with key lengths below 112 bits",
+   "source": "Section 10, Table 9",
+   "match": {
+    "families": [
+     "HMAC"
+    ],
+    "bitsBelow": 112
+   }
+  }
+ ]
+}

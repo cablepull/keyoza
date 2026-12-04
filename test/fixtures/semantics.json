@@ -1,0 +1,619 @@
+{
+ "keyoza": "1",
+ "meta": {
+  "id": "semantics",
+  "asOf": "2026-12-01T12:00:00Z",
+  "staleDays": 10,
+  "horizonDays": 100
+ },
+ "rings": [
+  {
+   "id": "far",
+   "rank": 9
+  },
+  {
+   "id": "near",
+   "rank": 0
+  },
+  {
+   "id": "odd",
+   "rank": 2
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "outer"
+  },
+  {
+   "id": "mid",
+   "parent": "outer"
+  },
+  {
+   "id": "inner",
+   "parent": "mid"
+  }
+ ],
+ "places": [
+  {
+   "id": "p1",
+   "name": "One",
+   "boundary": "inner",
+   "ring": "near"
+  },
+  {
+   "id": "p2",
+   "boundary": "mid",
+   "ring": "far"
+  },
+  {
+   "id": "p3"
+  },
+  {
+   "id": "p4",
+   "boundary": "inner"
+  },
+  {
+   "id": "p5"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "f:decl",
+   "class": "sbom",
+   "vantage": "declared",
+   "looks": [
+    {
+     "scope": {
+      "all": true
+     },
+     "at": "2026-11-30T00:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  },
+  {
+   "id": "f:found",
+   "class": "binaryAnalysis",
+   "vantage": "found",
+   "looks": [
+    {
+     "scope": {
+      "boundaries": [
+       "outer"
+      ]
+     },
+     "at": "2026-09-01T00:00:00Z",
+     "aggregate": "complete"
+    },
+    {
+     "scope": {
+      "places": [
+       "p2"
+      ]
+     },
+     "at": "2026-11-30T00:00:00Z",
+     "aggregate": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "f:held1",
+   "class": "keyManagement",
+   "vantage": "held",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "p1"
+      ]
+     },
+     "at": "2026-11-30T00:00:00Z",
+     "aggregate": "complete",
+     "types": [
+      "key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f:held2",
+   "class": "secretStore",
+   "vantage": "held"
+  },
+  {
+   "id": "f:obs",
+   "class": "runtimeInstrumentation",
+   "vantage": "observed",
+   "looks": [
+    {
+     "scope": {
+      "places": [
+       "p3"
+      ]
+     },
+     "at": "2026-11-30T00:00:00Z",
+     "aggregate": "complete",
+     "states": [
+      "observed",
+      "present"
+     ]
+    }
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "alg:a",
+   "type": "algorithm",
+   "family": "AES",
+   "bits": 128,
+   "mode": "cbc"
+  },
+  {
+   "id": "alg:b",
+   "type": "algorithm",
+   "family": "RSASSA-PKCS1",
+   "bits": 1024,
+   "parameterSet": "1024"
+  },
+  {
+   "id": "alg:c",
+   "type": "algorithm",
+   "family": "ML-KEM",
+   "parameterSet": "ML-KEM-768"
+  },
+  {
+   "id": "k:noalg",
+   "type": "key",
+   "material": "secret-key"
+  },
+  {
+   "id": "k:disputed",
+   "type": "key",
+   "material": "private-key",
+   "algorithm": "alg:b",
+   "securedBy": "k:wrap",
+   "expiresAt": "2026-11-01T00:00:00Z"
+  },
+  {
+   "id": "k:wrap",
+   "type": "key",
+   "material": "key",
+   "algorithm": "alg:a",
+   "securedBy": "k:disputed"
+  },
+  {
+   "id": "k:pub",
+   "type": "key",
+   "material": "public-key",
+   "algorithm": "alg:b",
+   "value": "placeholder-public-value",
+   "expiresAt": "2027-01-10T00:00:00Z"
+  },
+  {
+   "id": "c:loop1",
+   "type": "certificate",
+   "issuerCert": "c:loop2",
+   "signatureAlgorithm": "alg:b",
+   "subjectKey": "k:pub"
+  },
+  {
+   "id": "c:loop2",
+   "type": "certificate",
+   "issuerCert": "c:loop1",
+   "subjectKey": "k:pub",
+   "notAfter": "2027-02-01T00:00:00Z"
+  },
+  {
+   "id": "pr:empty",
+   "type": "protocol",
+   "protocol": "tls",
+   "version": "1.3"
+  },
+  {
+   "id": "pr:x",
+   "type": "protocol",
+   "protocol": "ssh",
+   "version": "2",
+   "algorithms": [
+    "alg:a",
+    "alg:c"
+   ],
+   "suites": [
+    {
+     "name": "S",
+     "algorithms": [
+      "alg:b"
+     ]
+    },
+    {
+     "name": "T"
+    }
+   ]
+  }
+ ],
+ "uses": [
+  {
+   "id": "u:present-only",
+   "place": "p3",
+   "asset": "alg:a"
+  },
+  {
+   "id": "u:noclaims",
+   "place": "p5",
+   "asset": "alg:c",
+   "protectYears": 30
+  },
+  {
+   "id": "u:store-disputed",
+   "place": "p1",
+   "asset": "k:disputed",
+   "protectYears": 6
+  },
+  {
+   "id": "u:noalg",
+   "place": "p1",
+   "asset": "k:noalg"
+  },
+  {
+   "id": "u:loop",
+   "place": "p2",
+   "asset": "c:loop1",
+   "with": [
+    "c:loop1",
+    "pr:x"
+   ],
+   "purpose": 5,
+   "protectYears": 2
+  },
+  {
+   "id": "u:empty-proto",
+   "place": "p4",
+   "asset": "pr:empty",
+   "with": [
+    "k:pub"
+   ]
+  },
+  {
+   "id": "u:owner",
+   "place": "p1",
+   "asset": "k:wrap"
+  }
+ ],
+ "profiles": [
+  {
+   "id": "house",
+   "name": "House test profile",
+   "rules": [
+    {
+     "id": "aes-cbc",
+     "status": "deprecated",
+     "match": {
+      "families": [
+       "AES"
+      ],
+      "modes": [
+       "cbc"
+      ],
+      "bitsBelow": 192
+     }
+    },
+    {
+     "id": "aes",
+     "status": "acceptable",
+     "match": {
+      "type": "algorithm",
+      "families": [
+       "AES"
+      ]
+     }
+    },
+    {
+     "id": "rsa-now",
+     "status": "legacy",
+     "term": "legacy use",
+     "source": "s1",
+     "match": {
+      "families": [
+       "RSASSA-PKCS1"
+      ],
+      "parameterSets": [
+       "1024"
+      ],
+      "bitsAtLeast": 1024
+     },
+     "until": "2027-06-01T00:00:00Z"
+    },
+    {
+     "id": "rsa-later",
+     "status": "disallowed",
+     "match": {
+      "families": [
+       "RSASSA-PKCS1"
+      ]
+     },
+     "from": "2027-06-01T00:00:00Z"
+    },
+    {
+     "id": "kem-soon",
+     "status": "deprecated",
+     "match": {
+      "primitives": [
+       "kem"
+      ]
+     },
+     "from": "2027-01-01T00:00:00Z"
+    },
+    {
+     "id": "kem-window",
+     "status": "disallowed",
+     "match": {
+      "families": [
+       "ML-KEM"
+      ]
+     },
+     "from": "2028-01-01T00:00:00Z",
+     "until": "2027-01-01T00:00:00Z"
+    },
+    {
+     "id": "ssh",
+     "status": "deprecated",
+     "match": {
+      "type": "protocol",
+      "protocols": [
+       "ssh"
+      ],
+      "versions": [
+       "2"
+      ]
+     },
+     "from": "2027-03-01T00:00:00Z"
+    },
+    {
+     "id": "kem2",
+     "status": "legacy",
+     "match": {
+      "families": [
+       "ML-KEM"
+      ]
+     },
+     "from": "2027-01-01T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "rules": [
+    {
+     "id": "aes",
+     "status": "disallowed",
+     "match": {
+      "families": [
+       "AES"
+      ]
+     }
+    },
+    {
+     "id": "tls",
+     "status": "acceptable",
+     "match": {
+      "protocols": [
+       "tls"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "subject": "u:present-only",
+   "attribute": "present",
+   "value": true,
+   "feed": "f:obs",
+   "observedAt": "2026-11-30T00:00:00Z",
+   "evidence": {
+    "n": 1.5,
+    "list": [
+     1,
+     null,
+     true
+    ],
+    "text": "a \"quoted\" line\n"
+   }
+  },
+  {
+   "subject": "k:disputed",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:held2",
+   "observedAt": "2026-11-29T00:00:00Z"
+  },
+  {
+   "subject": "k:disputed",
+   "attribute": "owner",
+   "value": "a",
+   "feed": "f:held1",
+   "observedAt": "2026-11-29T00:00:00Z"
+  },
+  {
+   "subject": "k:disputed",
+   "attribute": "owner",
+   "value": "a",
+   "feed": "f:held2",
+   "observedAt": "2026-11-29T00:00:00Z"
+  },
+  {
+   "subject": "u:store-disputed",
+   "attribute": "declared",
+   "value": false,
+   "feed": "f:decl",
+   "observedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+   "subject": "u:store-disputed",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-01T00:00:00Z"
+  },
+  {
+   "subject": "u:store-disputed",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-01T00:00:00Z",
+   "evidence": "tie"
+  },
+  {
+   "subject": "u:store-disputed",
+   "attribute": "present",
+   "value": true,
+   "feed": "f:found",
+   "observedAt": "2026-08-01T00:00:00Z"
+  },
+  {
+   "subject": "u:noalg",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:noalg",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:found",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:noalg",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:held1",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:noalg",
+   "attribute": "owner",
+   "value": "x",
+   "feed": "f:held1",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:noalg",
+   "attribute": "lifecycle",
+   "value": true,
+   "feed": "f:held1",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:loop",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:loop",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:obs",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:empty-proto",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:empty-proto",
+   "attribute": "enabled",
+   "value": true,
+   "feed": "f:found",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:empty-proto",
+   "attribute": "enabled",
+   "value": false,
+   "feed": "f:obs",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:owner",
+   "attribute": "declared",
+   "value": true,
+   "feed": "f:decl",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "u:owner",
+   "attribute": "observed",
+   "value": true,
+   "feed": "f:obs",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:wrap",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f:held1",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:wrap",
+   "attribute": "owner",
+   "value": "team-a",
+   "feed": "f:held1",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:wrap",
+   "attribute": "owner",
+   "value": "team-b",
+   "feed": "f:held2",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "k:wrap",
+   "attribute": "lifecycle",
+   "value": false,
+   "feed": "f:held2",
+   "observedAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "subject": "c:loop2",
+   "attribute": "managed",
+   "value": false,
+   "feed": "f:held2",
+   "observedAt": "2026-11-30T00:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "k:wrap",
+   "attribute": "owner",
+   "value": "team-c",
+   "author": "a",
+   "decidedAt": "2026-11-30T10:00:00Z"
+  },
+  {
+   "subject": "k:wrap",
+   "attribute": "owner",
+   "value": "team-a",
+   "author": "b",
+   "decidedAt": "2026-11-30T12:00:00Z",
+   "note": "later wins"
+  },
+  {
+   "subject": "u:empty-proto",
+   "attribute": "enabled",
+   "value": false,
+   "author": "a",
+   "decidedAt": "2026-11-30T12:00:00Z"
+  }
+ ]
+}

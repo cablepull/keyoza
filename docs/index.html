@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyoza: what cryptography do we depend on, and how do we know?</title>
+<meta name="description" content="Keyoza captures a cryptography bill of materials as completely as it can: what is declared, found, held and observed, where they disagree, and where nobody looked.">
+<!-- Keyoza project page. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial License 1.0.0. https://github.com/cablepull/keyoza -->
+<link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--line:#37322b;--ink:#efe9df;--dim:#a39a8d;--yes:#57c7a0;--no:#ff6b5e;--unknown:#e2b04a;--disputed:#b48cff;--accent:#a98bff;--warm:#e2b04a;--weak:#ff9d5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}main{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+header{display:flex;gap:22px;align-items:center;padding:56px 0 26px;flex-wrap:wrap}
+header img{width:112px;height:112px;border-radius:24px}
+h1{font-size:46px;margin:0;letter-spacing:.3px;line-height:1.1}h1 b{color:var(--warm)}h1 i{color:var(--accent);font-style:normal}
+.tag{font-size:22px;color:var(--dim);margin:6px 0 0}
+h2{font-size:24px;margin:52px 0 10px}h3{font-size:17px;margin:0 0 4px}
+p{margin:10px 0}.dim{color:var(--dim)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.btn.main{background:#2a2340;border-color:var(--accent)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chain span{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.chain i{color:var(--dim);font-style:normal;align-self:center}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.key div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.c{display:inline-block;width:18px;height:18px;border-radius:3px;vertical-align:-4px;margin-right:6px}
+.c.yes{background:var(--yes)}.c.weak{background:var(--weak)}.c.no{border:2px solid var(--no);background:linear-gradient(45deg,transparent 44%,var(--no) 44%,var(--no) 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--no) 44%,var(--no) 56%,transparent 56%)}
+.c.unknown{border:2px dashed var(--unknown);background:repeating-linear-gradient(45deg,transparent 0 3px,#e2b04a88 3px 5px)}.c.disputed{border:2px solid var(--disputed);background:linear-gradient(90deg,var(--disputed) 50%,transparent 50%)}
+ol.gaps{padding-left:22px}ol.gaps li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;display:block;border-bottom:1px solid var(--line)}.card div{padding:12px 14px}.card p{font-size:14px;color:var(--dim);margin:4px 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.shots figure{margin:0}.shots img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}.shots figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;color:#d8cfc2}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+.note{border-left:4px solid var(--unknown);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="img/icon-192.png" alt="A plate of smiling gyoza on a purple tile">
+  <div>
+    <h1><b>Key</b><i>oza</i></h1>
+    <p class="tag">What cryptography do we depend on, where is it, and how do we know?</p>
+  </div>
+</header>
+
+<p>Keyoza captures a cryptography bill of materials (CBOM) as completely as it can. It reconciles what is declared with what is found, what is held and what is observed in use, and shows where they disagree and where nobody looked. Cryptography in use that no inventory declares is the clearest gap.</p>
+<p class="dim">It is a front end. It does not scan, it does not hold keys and it does not test cryptography. It reads one JSON dataset built from what those tools export, and it reads and writes CycloneDX CBOMs. Zero runtime dependencies, two engines that give the same answers, and one page that runs from a file with no network.</p>
+<div class="cta">
+  <a class="btn main" href="examples/cdn.html">Open the live examples</a>
+  <a class="btn" href="app/">The single-file app</a>
+  <a class="btn" href="https://github.com/cablepull/keyoza">Source on GitHub</a>
+  <a class="btn" href="LLM-GUIDE.md">Guide for language models</a>
+</div>
+
+<h2>A use, and its chain</h2>
+<p>The unit is a use of cryptography: an asset in a place for a purpose. For each use the answer is a chain of dependence, and the first weak or unknown link is the finding.</p>
+<div class="chain"><span>protocol</span><i>→</i><span>cipher suite</span><i>→</i><span>algorithms</span><i>→</i><span>keys</span><i>→</i><span>certificate</span><i>→</i><span>issuer</span><i>→</i><span>where the key is kept</span></div>
+<p>Four states are kept apart for every use: <b>declared</b>, <b>present</b>, <b>enabled</b>, <b>observed in use</b>. A library that can do 3DES is not a service that negotiates it.</p>
+<div class="key">
+  <div><span class="c yes"></span>Yes. A source says so.</div>
+  <div><span class="c no"></span>No, with proof: a source says so, or a look that claims to be complete did not list it.</div>
+  <div><span class="c unknown"></span>No feed could tell us. A gap in the dataset, never shown as a finding of absence.</div>
+  <div><span class="c disputed"></span>Sources disagree.</div>
+  <div><span class="c weak"></span>Known, and weak: expired, outside a store, or a profile says so.</div>
+</div>
+
+<h2>The gaps it makes obvious</h2>
+<ol class="gaps">
+  <li><b>Observed in use and declared nowhere.</b> No CBOM, no inventory record, no owner.</li>
+  <li><b>Key material or certificates outside any managed store</b>, or with no owner or no lifecycle record.</li>
+  <li><b>A chain with an unknown link.</b> A certificate whose issuer, key or key location nobody reports.</li>
+  <li><b>Declared and never found or observed.</b> Stale, or nothing could confirm it.</li>
+  <li><b>A place no vantage point covered at all.</b></li>
+</ol>
+<p>Completeness is the product. For every place Keyoza shows which vantage points looked, when, and how completely, using the completeness a CycloneDX BOM states for itself. "The discovery tool looked at this host and found no keys" is a finding. "No feed covered this host" is a gap in the dataset. The second is never shown as the first.</p>
+
+<h2>No opinions about algorithms</h2>
+<p>Whether an algorithm, key size or protocol version is deprecated, disallowed or quantum-vulnerable is a verdict from a named, dated policy profile loaded as data. Keyoza shows which profile said so, in the profile's own words, and where profiles disagree. Each profile is evaluated on the dataset's date and again at the end of the period the data must stay protected.</p>
+<table>
+  <tr><th>Profile module</th><th>Document</th><th>How it was checked</th></tr>
+  <tr><td><code>nist-sp800-131a-r2</code></td><td>NIST SP 800-131A Rev. 2 (March 2019)</td><td>Against the publisher's PDF, through a model-written extract</td></tr>
+  <tr><td><code>nist-ir-8547</code></td><td>NIST IR 8547, final (October 2026)</td><td>Against the publisher's PDF, through a model-written extract</td></tr>
+  <tr><td><code>nsa-cnsa-2.0</code></td><td>NSA CNSA 2.0 FAQ, version 2.1 (December 2024)</td><td>Against the publisher's PDF, through a model-written extract; two rules are marked inferred</td></tr>
+  <tr><td><code>bsi-tr-02102-1</code></td><td>BSI TR-02102-1, version 2026-01</td><td><b>Not checked against the guideline.</b> One secondary report; a placeholder until someone reads the PDF</td></tr>
+</table>
+<p class="dim">A profile is a reading of a document, not the document. Details are in <a href="VERIFICATION.md">VERIFICATION.md</a>.</p>
+
+<h2>Live examples</h2>
+<p class="dim">Four simulated environments, the same four the rest of the family uses, with the same ids. These pages load the library from the CDN at the release commit.</p>
+<div class="grid">
+  <div class="card"><a href="examples/cdn.html#example=dashi-labs&view=coverage"><img src="img/shot-dashi-labs.png" alt="Dashi Labs in the coverage view"></a><div><h3>Dashi Labs: cloud-native SaaS</h3><p>A build pipeline that writes a CBOM for what it ships, a cloud key service that knows its own keys, and an edge that negotiates more than anyone declared.</p><a href="examples/cdn.html#example=dashi-labs&view=coverage">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=miso-mutual&view=dependence&select=cert:issuing"><img src="img/shot-miso-mutual.png" alt="Miso Mutual in the coverage view"></a><div><h3>Miso Mutual: hybrid enterprise</h3><p>An internal certificate authority that most things depend on and that expires next spring, a remote access gateway on a short Diffie-Hellman group, and a claims application nobody declared.</p><a href="examples/cdn.html#example=miso-mutual&view=dependence&select=cert:issuing">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=umami-assist&view=profiles&select=alg:slh-dsa"><img src="img/shot-umami-assist.png" alt="Umami Assist in the coverage view"></a><div><h3>Umami Assist: AI agent platform</h3><p>A platform that already negotiates a post-quantum key exchange with its model provider, signs model artefacts with an algorithm two profiles disagree about, and runs a tool server no inventory lists.</p><a href="examples/cdn.html#example=umami-assist&view=profiles&select=alg:slh-dsa">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=tamago-water&view=rings&select=plc:sis"><img src="img/shot-tamago-water.png" alt="Tamago Water in the coverage view"></a><div><h3>Tamago Water: treatment plant</h3><p>Controllers that will run for twenty years on the firmware signature they shipped with, vendor declarations nothing on site can confirm, and a safety system nobody has looked at.</p><a href="examples/cdn.html#example=tamago-water&view=rings&select=plc:sis">Open</a></div></div>
+</div>
+<div class="note">Every example environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments and intrusions behave are intended. No example contains real key material, a real certificate or a real secret.</div>
+
+<h2>The views</h2>
+<div class="shots">
+  <figure><img src="img/view-coverage.png" alt="Coverage view"><figcaption><b>Coverage.</b> Every place against the four vantage points. A crossed box is a place nobody looked at from that side.</figcaption></figure>
+  <figure><img src="img/view-findings.png" alt="Findings view"><figcaption><b>Findings.</b> Ranked by where the chain is weakest, what the profiles say, how exposed the place is and how long it must hold.</figcaption></figure>
+  <figure><img src="img/view-chains.png" alt="Chains view"><figcaption><b>Chains.</b> One row per use: four states, seven links.</figcaption></figure>
+  <figure><img src="img/view-dependence.png" alt="Dependence view with an issuing certificate selected"><figcaption><b>Dependence.</b> Select an algorithm, key or issuer: what falls with it is one colour, what it rests on another.</figcaption></figure>
+  <figure><img src="img/view-lifecycle.png" alt="Lifecycle view"><figcaption><b>Lifecycle.</b> What has expired, what expires next, and the dates each profile changes its verdict.</figcaption></figure>
+  <figure><img src="img/view-profiles.png" alt="Profiles view"><figcaption><b>Profiles.</b> Every algorithm and protocol against every loaded profile, with disagreements marked. Profiles can be switched off.</figcaption></figure>
+  <figure><img src="img/view-rings-3d.png" alt="Rings view in 3D"><figcaption><b>Rings, 3D.</b> The ring is exposure; height is how much cryptography is known at a place. A wire frame is a place nobody looked at.</figcaption></figure>
+  <figure><img src="img/view-rings-2d.png" alt="Rings view in 2D"><figcaption><b>Rings, 2D.</b> The same picture flat.</figcaption></figure>
+  <figure><img src="img/view-sources.png" alt="Sources view"><figcaption><b>Sources.</b> Who looked where, where sources disagree, and the exports: a merged CycloneDX CBOM, its sidecar, provenance.</figcaption></figure>
+</div>
+
+<h2>CycloneDX in and out</h2>
+<p>CycloneDX is the reference model for a CBOM. Keyoza reads CycloneDX CBOMs and writes a merged one in CycloneDX 1.7. Everything a BOM carried comes back. What Keyoza knows beyond a BOM goes out as properties, compositions and citations, and in full in a sidecar. One thing is dropped on purpose and reported with its path: the value of secret key material. <a href="CYCLONEDX.md">The mapping, field by field.</a></p>
+
+<h2>Use it</h2>
+<p>There is no npm package. Load the library from jsDelivr, pinned to a release commit from <a href="releases.json">releases.json</a>:</p>
+<pre>&lt;div id="app" style="height:100vh"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/cablepull/keyoza@<span id="commit">&lt;full-commit-hash&gt;</span>/dist/keyoza.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Keyoza.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: myDataset }] });
+&lt;/script&gt;</pre>
+<p class="dim" id="release-line"></p>
+
+<h2>Documentation</h2>
+<table>
+  <tr><td><a href="INPUT-CONTRACT.md">Input contract</a> and <a href="dataset.schema.json">JSON schema</a></td><td>Every field of the dataset. The validator reports every problem at once, each with a path.</td></tr>
+  <tr><td><a href="CYCLONEDX.md">CycloneDX mapping</a></td><td>What is read, what is written, and what goes in the sidecar.</td></tr>
+  <tr><td><a href="ONTOLOGY.md">Ontology</a> and <a href="ontology.json">ontology.json</a></td><td>Every concept and vocabulary. The JSON is generated from the code.</td></tr>
+  <tr><td><a href="LLM-GUIDE.md">Guide for language models</a>, <a href="llms.txt">llms.txt</a></td><td>The shortest path to a correct dataset and a correct reading of the result.</td></tr>
+  <tr><td><a href="https://github.com/cablepull/keyoza/tree/main/skills">Skills</a></td><td>One for the library, one for using it with Topoyaki, Whoamami, Koveraage and Tempora.</td></tr>
+  <tr><td><a href="EXAMPLES.md">The examples, in numbers</a></td><td>Generated by the build.</td></tr>
+  <tr><td><a href="INTERACTIONS.md">Interactions</a></td><td>UML in Mermaid.</td></tr>
+  <tr><td><a href="VERIFICATION.md">Verification</a></td><td>What was checked against what, and what was not.</td></tr>
+  <tr><td><a href="https://github.com/cablepull/keyoza/blob/main/RELEASES.md">Releases</a></td><td>Every feature by version, each version keyed to its commit.</td></tr>
+</table>
+
+<h2>The family</h2>
+<p><a href="https://cablepull.github.io/tempora/">Tempora</a> for forensic timelines, <a href="https://cablepull.github.io/topoyaki/">Topoyaki</a> for system mapping, <a href="https://cablepull.github.io/whoamami/">Whoamami</a> for access and identity, <a href="https://cablepull.github.io/koveraage/">Koveraage</a> for exposure and detection coverage. They share ids and links, not code: Keyoza's places are Topoyaki's entities and Koveraage's assets, and its exposure rings are Koveraage's.</p>
+
+<footer>Copyright © 2026 Mehmet Yilmaz. <a href="https://github.com/cablepull/keyoza/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. For commercial use, ask the author.</footer>
+</main>
+<script>
+fetch('releases.json').then(function (r) { return r.json(); }).then(function (list) {
+  if (!list.length) { document.getElementById('release-line').textContent = 'No release is on record yet.'; return; }
+  document.getElementById('commit').textContent = list[0].commit;
+  document.getElementById('release-line').textContent = 'Newest release: ' + list[0].version + ', ' + list[0].date + '.';
+}).catch(function () {});
+</script>
+</body>
+</html>

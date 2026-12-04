@@ -1,0 +1,16 @@
+{
+ "source": "IANA Transport Layer Security (TLS) Parameters, TLS Cipher Suites registry, https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+ "registryLastUpdated": "2026-11-05", "read": "2026-12-03",
+ "how": "Name, value and Recommended column read from the registry page through a model-written extract of it, not compared by a person.",
+ "suites": [
+  { "name": "TLS_AES_128_GCM_SHA256", "value": "0x13,0x01", "recommended": "Y" },
+  { "name": "TLS_AES_256_GCM_SHA384", "value": "0x13,0x02", "recommended": "Y" },
+  { "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "value": "0xC0,0x2F", "recommended": "Y" },
+  { "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "value": "0xC0,0x30", "recommended": "Y" },
+  { "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA", "value": "0x00,0x0A", "recommended": "D" },
+  { "name": "TLS_RSA_WITH_AES_128_CBC_SHA", "value": "0x00,0x2F", "recommended": "D" },
+  { "name": "TLS_RSA_WITH_RC4_128_SHA", "value": "0x00,0x05", "recommended": "D" }
+ ],
+ "protocolTypesSource": "CycloneDX 1.7 schema, cryptoProperties.protocolProperties.type",
+ "protocolTypes": ["tls", "ssh", "ipsec", "ike", "sstp", "wpa", "dtls", "quic", "eap-aka", "eap-aka-prime", "prins", "5g-aka", "other", "unknown"]
+}

@@ -1,0 +1,921 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cablepull.github.io/keyoza/dataset.schema.json",
+ "title": "Keyoza dataset, input contract 1",
+ "description": "One JSON document. Keyoza reads it and collects, stores and queries nothing else. The schema checks shape; the engines' validator also checks that every id that is referred to exists and that nothing in the dataset looks like a secret, and reports every problem with its path. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial 1.0.0.",
+ "type": "object",
+ "required": [
+  "keyoza",
+  "meta",
+  "places",
+  "feeds",
+  "assets"
+ ],
+ "properties": {
+  "keyoza": {
+   "const": "1"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "id",
+    "asOf"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "title": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "asOf": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+     "description": "UTC, to the second, exactly this form."
+    },
+    "disclaimer": {
+     "type": "string"
+    },
+    "staleDays": {
+     "type": "integer",
+     "minimum": 0,
+     "default": 30
+    },
+    "horizonDays": {
+     "type": "integer",
+     "minimum": 0,
+     "default": 365,
+     "description": "How far ahead \"expiring\" looks."
+    },
+    "profiles": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "The policy profiles this dataset wants loaded, by id. The page attaches the modules; the engines read dataset.profiles."
+    },
+    "pivots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "family": {
+        "type": "string"
+       },
+       "on": {
+        "enum": [
+         "place",
+         "asset"
+        ]
+       },
+       "label": {
+        "type": "string"
+       },
+       "template": {
+        "type": "string",
+        "description": "{ref} is replaced by the ref of the selected place or asset."
+       }
+      }
+     }
+    }
+   }
+  },
+  "reference": {
+   "type": "object",
+   "description": "Which published references the names were copied from. Not read by the engines."
+  },
+  "rings": {
+   "type": "array",
+   "description": "Exposure rings, taken from Koveraage by id, name and rank. Keyoza defines none of its own.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "rank"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "axis": {
+      "type": "string"
+     },
+     "rank": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0 is the most exposed ring."
+     }
+    }
+   }
+  },
+  "boundaries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "parent": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "places": {
+   "type": "array",
+   "description": "Where cryptography lives: a host, a service, a device, an application.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "boundary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ring": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ref": {
+      "type": "string",
+      "description": "The id of the same thing in Topoyaki or Koveraage."
+     }
+    }
+   }
+  },
+  "feeds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "class",
+     "vantage"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "class": {
+      "enum": [
+       "vendorCbom",
+       "buildCbom",
+       "sbom",
+       "sourceAnalysis",
+       "binaryAnalysis",
+       "filesystemDiscovery",
+       "configurationAudit",
+       "keyManagement",
+       "hsm",
+       "certificateAuthority",
+       "certificateInventory",
+       "secretStore",
+       "networkObservation",
+       "runtimeInstrumentation",
+       "declaredRecord"
+      ]
+     },
+     "vantage": {
+      "enum": [
+       "declared",
+       "found",
+       "held",
+       "observed"
+      ]
+     },
+     "looks": {
+      "type": "array",
+      "description": "Where this feed looked, when, and how completely. Only a look whose aggregate is \"complete\" turns silence into absence.",
+      "items": {
+       "type": "object",
+       "required": [
+        "scope",
+        "at",
+        "aggregate"
+       ],
+       "properties": {
+        "scope": {
+         "type": "object",
+         "description": "Where a look reached.",
+         "properties": {
+          "all": {
+           "const": true
+          },
+          "boundaries": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "places": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          }
+         },
+         "anyOf": [
+          {
+           "required": [
+            "all"
+           ]
+          },
+          {
+           "required": [
+            "boundaries"
+           ]
+          },
+          {
+           "required": [
+            "places"
+           ]
+          }
+         ]
+        },
+        "at": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+         "description": "UTC, to the second, exactly this form."
+        },
+        "aggregate": {
+         "enum": [
+          "complete",
+          "incomplete",
+          "incomplete_first_party_only",
+          "incomplete_first_party_proprietary_only",
+          "incomplete_first_party_opensource_only",
+          "incomplete_third_party_only",
+          "incomplete_third_party_proprietary_only",
+          "incomplete_third_party_opensource_only",
+          "unknown",
+          "not_specified"
+         ],
+         "description": "The CycloneDX aggregate value, carried as CycloneDX defines it."
+        },
+        "states": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "declared",
+           "present",
+           "enabled",
+           "observed",
+           "managed",
+           "owner",
+           "lifecycle"
+          ]
+         },
+         "description": "What the look would have listed. Absent means what the vantage point speaks for."
+        },
+        "types": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "algorithm",
+           "certificate",
+           "protocol",
+           "key"
+          ]
+         },
+         "description": "The asset types the look would have listed. Absent means all."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "assets": {
+   "type": "array",
+   "description": "Cryptographic assets. The four types follow CycloneDX assetType; \"key\" is CycloneDX related-crypto-material.",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "family"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "type": {
+        "const": "algorithm"
+       },
+       "name": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string",
+        "description": "The id of the same thing in another tool, such as Whoamami."
+       },
+       "oid": {
+        "type": "string"
+       },
+       "bits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cdx": {
+        "type": "object",
+        "description": "The CycloneDX component this asset was read from, carried untouched apart from a dropped secret value. Not read by the engines."
+       },
+       "family": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The algorithm family, by its published name."
+       },
+       "primitive": {
+        "type": "string"
+       },
+       "parameterSet": {
+        "type": "string"
+       },
+       "mode": {
+        "type": "string"
+       },
+       "curve": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "protocol"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "type": {
+        "const": "protocol"
+       },
+       "name": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string",
+        "description": "The id of the same thing in another tool, such as Whoamami."
+       },
+       "oid": {
+        "type": "string"
+       },
+       "bits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cdx": {
+        "type": "object",
+        "description": "The CycloneDX component this asset was read from, carried untouched apart from a dropped secret value. Not read by the engines."
+       },
+       "protocol": {
+        "type": "string",
+        "minLength": 1
+       },
+       "version": {
+        "type": "string"
+       },
+       "suites": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "name"
+         ],
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "algorithms": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          }
+         }
+        }
+       },
+       "algorithms": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "id",
+       "type"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "type": {
+        "const": "certificate"
+       },
+       "name": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string",
+        "description": "The id of the same thing in another tool, such as Whoamami."
+       },
+       "oid": {
+        "type": "string"
+       },
+       "bits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cdx": {
+        "type": "object",
+        "description": "The CycloneDX component this asset was read from, carried untouched apart from a dropped secret value. Not read by the engines."
+       },
+       "subject": {
+        "type": "string"
+       },
+       "issuer": {
+        "type": "string"
+       },
+       "serial": {
+        "type": "string"
+       },
+       "fingerprint": {
+        "type": "string"
+       },
+       "notBefore": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "UTC, to the second, exactly this form."
+       },
+       "notAfter": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "UTC, to the second, exactly this form."
+       },
+       "signatureAlgorithm": {
+        "type": "string",
+        "minLength": 1
+       },
+       "subjectKey": {
+        "type": "string",
+        "minLength": 1
+       },
+       "issuerCert": {
+        "type": "string",
+        "minLength": 1
+       },
+       "selfSigned": {
+        "type": "boolean"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "material"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "type": {
+        "const": "key"
+       },
+       "name": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string",
+        "description": "The id of the same thing in another tool, such as Whoamami."
+       },
+       "oid": {
+        "type": "string"
+       },
+       "bits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cdx": {
+        "type": "object",
+        "description": "The CycloneDX component this asset was read from, carried untouched apart from a dropped secret value. Not read by the engines."
+       },
+       "material": {
+        "enum": [
+         "private-key",
+         "public-key",
+         "secret-key",
+         "key",
+         "ciphertext",
+         "signature",
+         "digest",
+         "initialization-vector",
+         "nonce",
+         "seed",
+         "salt",
+         "shared-secret",
+         "tag",
+         "additional-data",
+         "password",
+         "credential",
+         "token",
+         "other",
+         "unknown"
+        ]
+       },
+       "fingerprint": {
+        "type": "string"
+       },
+       "algorithm": {
+        "type": "string",
+        "minLength": 1
+       },
+       "securedBy": {
+        "type": "string",
+        "minLength": 1
+       },
+       "createdAt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "UTC, to the second, exactly this form."
+       },
+       "activatedAt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "UTC, to the second, exactly this form."
+       },
+       "expiresAt": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "UTC, to the second, exactly this form."
+       },
+       "value": {
+        "description": "Only for material that is not secret: public-key, ciphertext, signature, digest, initialization-vector, nonce, salt, tag, additional-data. Anything else is rejected."
+       }
+      }
+     }
+    ]
+   }
+  },
+  "uses": {
+   "type": "array",
+   "description": "The unit of analysis: an asset in a place for a purpose.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "place",
+     "asset"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "place": {
+      "type": "string",
+      "minLength": 1
+     },
+     "asset": {
+      "type": "string",
+      "minLength": 1
+     },
+     "with": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Other assets the use involves, such as the certificate a protocol presents."
+     },
+     "purpose": {
+      "type": "string"
+     },
+     "protects": {
+      "type": "string"
+     },
+     "protectYears": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How long what it protects must stay protected."
+     }
+    }
+   }
+  },
+  "profiles": {
+   "type": "array",
+   "description": "Policy profiles: named, dated documents restated as rules. Every verdict comes from one of these.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "rules"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string"
+     },
+     "publisher": {
+      "type": "string"
+     },
+     "document": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "published": {
+      "type": "string"
+     },
+     "checkedAt": {
+      "type": "string"
+     },
+     "checkedAgainst": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "status",
+        "match"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "status": {
+         "enum": [
+          "acceptable",
+          "deprecated",
+          "legacy",
+          "disallowed"
+         ]
+        },
+        "term": {
+         "type": "string",
+         "description": "The profile's own words."
+        },
+        "source": {
+         "type": "string",
+         "description": "Where in the document."
+        },
+        "checked": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        },
+        "from": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+         "description": "UTC, to the second, exactly this form."
+        },
+        "until": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+         "description": "UTC, to the second, exactly this form."
+        },
+        "match": {
+         "type": "object",
+         "minProperties": 1,
+         "properties": {
+          "type": {
+           "enum": [
+            "algorithm",
+            "certificate",
+            "protocol",
+            "key"
+           ]
+          },
+          "families": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "primitives": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "protocols": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "versions": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "parameterSets": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "modes": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "bitsBelow": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "bitsAtLeast": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "description": "Who said what, and when.",
+   "items": {
+    "type": "object",
+    "required": [
+     "subject",
+     "attribute",
+     "value",
+     "feed",
+     "observedAt"
+    ],
+    "properties": {
+     "subject": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A use id, or the id of a key or certificate."
+     },
+     "attribute": {
+      "enum": [
+       "declared",
+       "present",
+       "enabled",
+       "observed",
+       "managed",
+       "owner",
+       "lifecycle"
+      ],
+      "description": "For a use: declared, present, enabled, observed. For a key or certificate: managed, owner, lifecycle."
+     },
+     "value": {
+      "type": [
+       "boolean",
+       "string"
+      ],
+      "description": "true or false; for owner, the name of the owner."
+     },
+     "feed": {
+      "type": "string",
+      "minLength": 1
+     },
+     "observedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "UTC, to the second, exactly this form."
+     },
+     "evidence": {
+      "description": "Anything that lets a reader find the source record. Carried through untouched. Never a secret."
+     }
+    }
+   }
+  },
+  "adjudications": {
+   "type": "array",
+   "description": "A person's ruling where sources disagree.",
+   "items": {
+    "type": "object",
+    "required": [
+     "subject",
+     "attribute",
+     "value",
+     "author",
+     "decidedAt"
+    ],
+    "properties": {
+     "subject": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A use id, or the id of a key or certificate."
+     },
+     "attribute": {
+      "enum": [
+       "declared",
+       "present",
+       "enabled",
+       "observed",
+       "managed",
+       "owner",
+       "lifecycle"
+      ],
+      "description": "For a use: declared, present, enabled, observed. For a key or certificate: managed, owner, lifecycle."
+     },
+     "value": {
+      "type": [
+       "boolean",
+       "string"
+      ],
+      "description": "true or false; for owner, the name of the owner."
+     },
+     "author": {
+      "type": "string",
+      "minLength": 1
+     },
+     "decidedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "UTC, to the second, exactly this form."
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "carried": {
+   "type": "object",
+   "description": "What a CycloneDX BOM held that Keyoza does not analyse, kept so it can be written back. Not read by the engines."
+  }
+ }
+}

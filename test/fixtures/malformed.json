@@ -1,0 +1,267 @@
+{
+ "keyoza": 1,
+ "meta": {
+  "id": "",
+  "asOf": "yesterday",
+  "staleDays": -1,
+  "horizonDays": 1.5
+ },
+ "rings": [
+  {
+   "id": "r"
+  },
+  {
+   "id": "r",
+   "rank": 0
+  },
+  5
+ ],
+ "boundaries": [
+  {
+   "id": "b",
+   "parent": "nope"
+  }
+ ],
+ "places": [
+  {
+   "id": "p",
+   "boundary": "nope",
+   "ring": "nope"
+  },
+  {
+   "id": "a1"
+  },
+  {
+   "id": "u1"
+  },
+  {}
+ ],
+ "feeds": [
+  {
+   "id": "f",
+   "class": "scanner",
+   "vantage": "sideways",
+   "looks": [
+    5,
+    {
+     "scope": {},
+     "at": "x",
+     "aggregate": "full",
+     "states": [
+      "seen"
+     ],
+     "types": [
+      "secret"
+     ]
+    },
+    {
+     "scope": {
+      "all": false,
+      "boundaries": [
+       "zz"
+      ],
+      "places": "p"
+     },
+     "at": "2026-12-01T12:00:00Z",
+     "aggregate": "complete"
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "class": "sbom",
+   "vantage": "declared",
+   "looks": {}
+  }
+ ],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "algorithm"
+  },
+  {
+   "id": "a2",
+   "type": "protocol",
+   "suites": [
+    5,
+    {
+     "name": "",
+     "algorithms": [
+      "a3",
+      "zz"
+     ]
+    }
+   ],
+   "algorithms": "x",
+   "bits": -2
+  },
+  {
+   "id": "a3",
+   "type": "certificate",
+   "notAfter": "soon",
+   "signatureAlgorithm": "a2",
+   "subjectKey": "a1",
+   "issuerCert": "a4",
+   "selfSigned": "yes"
+  },
+  {
+   "id": "a4",
+   "type": "key",
+   "material": "gold",
+   "algorithm": "a3",
+   "securedBy": "zz",
+   "createdAt": 1,
+   "value": "x"
+  },
+  {
+   "id": "a5",
+   "type": "thing"
+  },
+  {
+   "id": "u1",
+   "type": "key",
+   "material": "public-key",
+   "value": "ok"
+  },
+  {
+   "id": "a6",
+   "type": "key",
+   "material": "private-key",
+   "value": "-----BEGIN PRIVATE KEY-----\nNOTREAL\n-----END PRIVATE KEY-----"
+  }
+ ],
+ "uses": [
+  {
+   "id": "u1",
+   "place": "zz",
+   "asset": "zz",
+   "with": [
+    "a1",
+    "zz"
+   ],
+   "protectYears": "ten"
+  },
+  {
+   "id": "u2",
+   "place": "p",
+   "asset": "a1",
+   "with": 5
+  }
+ ],
+ "profiles": [
+  {
+   "id": "pr"
+  },
+  {
+   "id": "pr2",
+   "rules": [
+    5,
+    {
+     "id": "",
+     "status": "bad",
+     "from": "x",
+     "match": 5
+    },
+    {
+     "id": "r",
+     "status": "disallowed",
+     "match": {}
+    },
+    {
+     "id": "r",
+     "status": "acceptable",
+     "match": {
+      "type": "thing",
+      "families": "AES",
+      "versions": [
+       ""
+      ],
+      "bitsBelow": -1
+     }
+    }
+   ]
+  }
+ ],
+ "claims": [
+  5,
+  {
+   "subject": "zz",
+   "attribute": "declared",
+   "value": true,
+   "feed": "zz",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "u2",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f",
+   "observedAt": "x"
+  },
+  {
+   "subject": "u2",
+   "attribute": "declared",
+   "value": "yes",
+   "feed": "f",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": "managed",
+   "value": true,
+   "feed": "f",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "a4",
+   "attribute": "present",
+   "value": true,
+   "feed": "f",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "a4",
+   "attribute": "owner",
+   "value": true,
+   "feed": "f",
+   "observedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "a4",
+   "attribute": "managed",
+   "value": "yes",
+   "feed": "f",
+   "observedAt": "2026-12-01T12:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "u2",
+   "attribute": "declared",
+   "value": true,
+   "decidedAt": "2026-12-01T12:00:00Z"
+  },
+  {
+   "subject": "u2",
+   "attribute": "declared",
+   "value": true,
+   "author": "me",
+   "decidedAt": "x"
+  }
+ ],
+ "extra": {
+  "2": {
+   "Token": "abc",
+   "nested": [
+    {
+     "api_key": "k"
+    }
+   ]
+  },
+  "10": {
+   "password": "hunter2-not-real"
+  },
+  "apiKey": "",
+  "secret": 5
+ }
+}
