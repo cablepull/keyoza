@@ -1,6 +1,6 @@
 # Verification
 
-What was checked, against what, how, and what was not. Written for 0.1.0 on 2026-12-03; the engine and page checks were run again for 0.1.1 with the same counts. Every
+What was checked, against what, how, and what was not. Written for 0.1.0 on 2026-12-03; the engine and page checks were run again for 0.1.1 and 0.1.2 with the same counts. Every
 number here was produced by the command beside it on that day; none was typed from memory.
 
 "Model-written extract" below means: the source was fetched and read by a language model that was
@@ -35,7 +35,7 @@ The `nist-sp800-131a-r2` and `nist-ir-8547` profiles name `RSA-X931` in rules.
 
 | Check | Command | Result |
 |---|---|---|
-| Both engines give the same answers, and the answers on record | `node test/conformance.mjs` | 14 fixtures, 558 requests, 1116 checks, 0 failures; engines: JavaScript 0.1.1, WebAssembly 0.1.1 |
+| Both engines give the same answers, and the answers on record | `node test/conformance.mjs` | 14 fixtures, 558 requests, 1116 checks, 0 failures; engines: JavaScript 0.1.2, WebAssembly 0.1.2 |
 | The schema accepts the examples | Python `jsonschema`, Draft 2020-12, on `examples/data/*.json` | 0 errors in the four examples |
 | Documented datasets validate | `node tools/check-docs.mjs` | 2 datasets in the documents, 0 that do not validate |
 | The ontology page has every word in the code | `node tools/ontology.mjs --check` | 124 words and 57 sentences checked, 0 missing |
@@ -112,8 +112,11 @@ live, so the test was of the skill alone. `llms.txt` is an index and teaches not
   `dist/keyoza.js`, the 3D module, the four profiles, the registry and the four example datasets
   from jsDelivr at the full 64-character hash, so jsDelivr accepts this repository's SHA-256
   hashes. Looking at the CDN page found the defect fixed in 0.1.1: the Rings view had opened in
-  2D. 0.1.1 was checked from disk (41 states, 0 errors); its check on the live site is recorded in
-  the commit that follows it, if it was made.
+  2D. 0.1.1 was then opened on the live site from the CDN at its own hash: the Rings view opened in
+  3D on both the CDN and the modular page, with no console errors. That look found two 2D labels
+  still overlapping, fixed in 0.1.2. 0.1.2 was checked from disk (41 states, 0 errors, and the 2D
+  rings screenshot read). Whether 0.1.2 was also opened on the live site is in the release notes
+  of whatever follows it; at the time of this commit it had not been.
 - **The Mermaid diagrams** in `INTERACTIONS.md` were not rendered. An attempt to parse them with the
   Mermaid library in a headless browser was not permitted in the build environment.
 - **Trademarks** for the name Keyoza were not checked. npm: `keyoza` was not in the registry on
