@@ -15,13 +15,13 @@ features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 
 | Version | Date | Commit | Licence | In one line |
 |---|---|---|---|---|
-| [0.1](#01-what-do-we-depend-on-and-how-do-we-know) | 2026-12-03 | recorded in the commit after the release (0.1.0) | PolyForm Noncommercial 1.0.0 | A use and its seven-link chain, four states kept apart, coverage with proof of absence, verdicts from dated profiles, CycloneDX 1.7 in and out, two engines, 2D and 3D |
+| [0.1](#01-what-do-we-depend-on-and-how-do-we-know) | 2026-12-03 | [`4cf8682`](https://github.com/cablepull/keyoza/commit/4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d) (0.1.0) | PolyForm Noncommercial 1.0.0 | A use and its seven-link chain, four states kept apart, coverage with proof of absence, verdicts from dated profiles, CycloneDX 1.7 in and out, two engines, 2D and 3D |
 
 ---
 
 ## 0.1: what do we depend on, and how do we know
 
-**0.1.0** (2026-12-03), commit recorded in the commit after it. The first build.
+**0.1.0** (2026-12-03), commit `4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d`. The first build.
 
 **Contract and validation**
 - Input contract `keyoza: "1"`: rings, boundaries, places, feeds with looks, assets, uses, claims,

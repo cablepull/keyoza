@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "version": "0.1.0",
+    "commit": "4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "A use and its seven-link chain, four states kept apart, coverage with proof of absence, verdicts from dated profiles, CycloneDX 1.7 in and out, two engines, 2D and 3D.",
+    "library": "dist/keyoza.js",
+    "module_3d": "dist/keyoza-3d.js",
+    "single_file": "dist/keyoza.html",
+    "profiles": ["nist-sp800-131a-r2", "nist-ir-8547", "nsa-cnsa-2.0", "bsi-tr-02102-1"],
+    "registry": "dist/registry/algorithms.json",
+    "examples": ["dashi-labs", "miso-mutual", "umami-assist", "tamago-water"]
+  }
+]

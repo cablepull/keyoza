@@ -107,7 +107,11 @@ live, so the test was of the skill alone. `llms.txt` is an index and teaches not
 - **The live site.** GitHub Pages was not on when this was written. `docs/index.html`,
   `examples/modular.html` and `examples/cdn.html` have not been opened from
   `cablepull.github.io/keyoza`. They need Pages turned on (branch `main`, folder `/docs`).
-- **The CDN.** See the note added in the commit that records the release.
+- **The CDN.** Checked once, after the release was pushed: jsDelivr served
+  `dist/profiles/nist-ir-8547.json` at the full 64-character hash `4cf8682a0eb671337181c42c67d4413c5ce4bbaaed00752df9f2cb333934ba9d`, and the
+  content matched (id, version, 9 rules). So jsDelivr accepts this repository's SHA-256 hashes.
+  `dist/keyoza.js` itself was not fetched from the CDN, and `examples/cdn.html` has not been
+  opened in a browser: the build environment's browser cannot reach the CDN.
 - **The Mermaid diagrams** in `INTERACTIONS.md` were not rendered. An attempt to parse them with the
   Mermaid library in a headless browser was not permitted in the build environment.
 - **Trademarks** for the name Keyoza were not checked. npm: `keyoza` was not in the registry on
