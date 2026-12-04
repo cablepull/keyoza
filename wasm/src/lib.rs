@@ -3,7 +3,7 @@
 mod json;
 use json::J;
 
-const ENGINE_VERSION: &str = "0.1.0";
+const ENGINE_VERSION: &str = "0.1.1";
 const CONTRACT: &str = "1";
 const TYPES: [&str; 4] = ["algorithm", "certificate", "protocol", "key"];
 const VANTAGES: [&str; 4] = ["declared", "found", "held", "observed"];

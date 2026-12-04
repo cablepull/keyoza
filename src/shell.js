@@ -5,7 +5,7 @@
   else root.Keyoza = factory(root.KeyozaEngineJS, root.KeyozaEngineWasm, root.KeyozaText, root.KeyozaProfiles, root.KeyozaCycloneDX);
 })(typeof self !== 'undefined' ? self : this, function (EngineJS, WasmLoader, Text, Profiles, CycloneDX) {
   'use strict';
-  var VERSION = '0.1.0';
+  var VERSION = '0.1.1';
   var C = { bg: '#12100e', panel: '#1b1815', line: '#37322b', ink: '#efe9df', dim: '#a39a8d', yes: '#57c7a0', no: '#ff6b5e', unknown: '#e2b04a', disputed: '#b48cff', blocked: '#5a534a', accent: '#a98bff', weak: '#ff9d5c', falls: '#ff6b5e', rests: '#6fb6ff' };
   var VIEWS = [['coverage', 'Coverage'], ['findings', 'Findings'], ['chains', 'Chains'], ['dependence', 'Dependence'], ['lifecycle', 'Lifecycle'], ['profiles', 'Profiles'], ['rings', 'Rings'], ['sources', 'Sources']];
   var VANT = EngineJS.vocabulary.vantages, LINKS = EngineJS.vocabulary.links, USE_STATES = EngineJS.vocabulary.useStates;
@@ -58,7 +58,7 @@
     if (!document.getElementById('kz-css')) document.head.appendChild(h('style', { id: 'kz-css', text: CSS }));
     var S = { datasets: (options.datasets || []).slice(), di: 0, view: 'coverage', select: '', mode: options.mode === '2d' ? '2d' : '3d', profileIds: null, engine: EngineJS, an: null, ds: null, missing: [], note: '', cam: { yaw: 0.6, pitch: 0.55, zoom: 1 } };
     var library = {}; Object.keys(options.profiles || {}).forEach(function (k) { library[k] = options.profiles[k]; });
-    var registry = options.registry || null, tried = {}, hits = [];
+    var registry = options.registry || null, tried = {}, hits = [], loading3D = false;
     if (VIEWS.some(function (v) { return v[0] === options.view; })) S.view = options.view;
     if (options.dataset) S.datasets.forEach(function (d, i) { if (d.data && d.data.meta && d.data.meta.id === options.dataset) S.di = i; });
     if (typeof options.select === 'string') S.select = options.select;
@@ -146,7 +146,12 @@
       var bar = h('div', { class: 'kz-legend' }, [h('button', { class: 'kz-btn' + (S.mode === '3d' ? ' on' : ''), text: '3D', on: { click: function () { S.mode = '3d'; render(); } } }), h('button', { class: 'kz-btn' + (S.mode === '2d' ? ' on' : ''), text: '2D', on: { click: function () { S.mode = '2d'; render(); } } }),
         h('span', { text: S.mode === '3d' ? 'One meaning: the ring is exposure, height is how much cryptography is known at the place. A wire frame is a place nobody looked at. Drag to turn.' : 'The same picture flat: the ring is exposure, the dots are uses, a dashed circle is a place nobody looked at.' })]);
       stage.appendChild(bar);
-      if (S.mode === '3d' && !draw3D) { if (load3D && !tried['3d']) { tried['3d'] = true; load3D(function (ok) { if (!ok) { S.mode = '2d'; S.note = 'The 3D module did not load; showing the 2D form.'; } render(); }); stage.appendChild(h('div', { class: 'kz-doc dim', text: 'Loading the 3D module…' })); return; } S.mode = '2d'; }
+      /* the module is fetched once; anything that redraws while it is on its way waits for it instead of settling for 2D */
+      if (S.mode === '3d' && !draw3D) {
+        if (load3D && !tried['3d']) { tried['3d'] = true; loading3D = true; load3D(function (ok) { loading3D = false; if (!ok) { S.mode = '2d'; S.note = 'The 3D module did not load; showing the 2D form.'; } render(); }); }
+        if (loading3D) { stage.appendChild(h('div', { class: 'kz-doc dim', text: 'Loading the 3D module…' })); return; }
+        S.mode = '2d';
+      }
       var cv = canvas(W, H, function (g) {
         if (S.mode === '3d') { draw3D(g, sc, { w: W, h: H, yaw: S.cam.yaw, pitch: S.cam.pitch, zoom: S.cam.zoom }, { C: C, hit: hit, short: short }); return; }
         var cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 30;
@@ -160,7 +165,8 @@
           else { g.fillStyle = '#2a2622'; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); nd.blocks.forEach(function (b, i) { var a = i / nd.blocks.length * Math.PI * 2 - Math.PI / 2, bx = x + Math.cos(a) * (rad - 6) * (nd.blocks.length > 1 ? 1 : 0), by = y + Math.sin(a) * (rad - 6) * (nd.blocks.length > 1 ? 1 : 0);
             g.beginPath(); g.arc(bx, by, 4, 0, Math.PI * 2); if (b.hollow) { g.strokeStyle = b.color; g.lineWidth = 1.5; g.stroke(); } else { g.fillStyle = b.color; g.fill(); } }); }
           if (nd.sel) { g.strokeStyle = C.accent; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rad + 4, 0, Math.PI * 2); g.stroke(); }
-          g.lineWidth = 1; g.fillStyle = nd.state === 'uncovered' ? C.unknown : C.ink; g.fillText(short(nd.name, 26), x + rad + 6, y); hit(x - rad - 2, y - rad - 2, rad * 2 + 4, rad * 2 + 4, nd.id);
+          /* labels run outwards from the centre, so two rings' labels do not meet in the middle */
+          g.lineWidth = 1; g.fillStyle = nd.state === 'uncovered' ? C.unknown : C.ink; g.textAlign = nd.x < 0 ? 'right' : 'left'; g.fillText(short(nd.name, 26), nd.x < 0 ? x - rad - 6 : x + rad + 6, y + (nd.z < 0 ? -9 : 9)); g.textAlign = 'left'; hit(x - rad - 2, y - rad - 2, rad * 2 + 4, rad * 2 + 4, nd.id);
         });
       }, legend([['disallowed', 'a use with a gap, or disallowed'], ['weak', 'unconfirmed, deprecated or legacy'], ['yes', 'inventoried and acceptable'], ['partial', 'a place nobody looked at']]));
       if (S.mode === '3d') { var drag = null; cv.addEventListener('mousedown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: S.cam.yaw, pitch: S.cam.pitch, moved: false }; });
