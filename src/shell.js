@@ -5,7 +5,7 @@
   else root.Keyoza = factory(root.KeyozaEngineJS, root.KeyozaEngineWasm, root.KeyozaText, root.KeyozaProfiles, root.KeyozaCycloneDX);
 })(typeof self !== 'undefined' ? self : this, function (EngineJS, WasmLoader, Text, Profiles, CycloneDX) {
   'use strict';
-  var VERSION = '0.1.1';
+  var VERSION = '0.1.2';
   var C = { bg: '#12100e', panel: '#1b1815', line: '#37322b', ink: '#efe9df', dim: '#a39a8d', yes: '#57c7a0', no: '#ff6b5e', unknown: '#e2b04a', disputed: '#b48cff', blocked: '#5a534a', accent: '#a98bff', weak: '#ff9d5c', falls: '#ff6b5e', rests: '#6fb6ff' };
   var VIEWS = [['coverage', 'Coverage'], ['findings', 'Findings'], ['chains', 'Chains'], ['dependence', 'Dependence'], ['lifecycle', 'Lifecycle'], ['profiles', 'Profiles'], ['rings', 'Rings'], ['sources', 'Sources']];
   var VANT = EngineJS.vocabulary.vantages, LINKS = EngineJS.vocabulary.links, USE_STATES = EngineJS.vocabulary.useStates;
@@ -158,6 +158,7 @@
         sc.levels.forEach(function (l, i) { g.beginPath(); g.arc(cx, cy, l.r * R, 0, Math.PI * 2); g.fillStyle = i % 2 ? '#171411' : '#1d1a16'; g.fill(); g.strokeStyle = C.line; g.stroke(); g.fillStyle = C.dim; g.textAlign = 'center'; g.fillText(l.name, cx, cy + l.r * R - 11); });
         g.beginPath(); g.arc(cx, cy, 0.24 * R - 2, 0, Math.PI * 2); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.line; g.stroke();
         g.textAlign = 'left';
+        var boxes = [];
         sc.nodes.forEach(function (nd) {
           var x = cx + nd.x * R, y = cy + nd.z * R, rad = 9 + Math.min(nd.blocks.length, 6) * 2;
           if (nd.state === 'uncovered' || nd.state === 'partial') { g.setLineDash([4, 3]); g.strokeStyle = C.unknown; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); if (nd.state === 'uncovered') { g.fillStyle = C.unknown; g.textAlign = 'center'; g.fillText('?', x, y); g.textAlign = 'left'; } }
@@ -166,7 +167,10 @@
             g.beginPath(); g.arc(bx, by, 4, 0, Math.PI * 2); if (b.hollow) { g.strokeStyle = b.color; g.lineWidth = 1.5; g.stroke(); } else { g.fillStyle = b.color; g.fill(); } }); }
           if (nd.sel) { g.strokeStyle = C.accent; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rad + 4, 0, Math.PI * 2); g.stroke(); }
           /* labels run outwards from the centre, so two rings' labels do not meet in the middle */
-          g.lineWidth = 1; g.fillStyle = nd.state === 'uncovered' ? C.unknown : C.ink; g.textAlign = nd.x < 0 ? 'right' : 'left'; g.fillText(short(nd.name, 26), nd.x < 0 ? x - rad - 6 : x + rad + 6, y + (nd.z < 0 ? -9 : 9)); g.textAlign = 'left'; hit(x - rad - 2, y - rad - 2, rad * 2 + 4, rad * 2 + 4, nd.id);
+          g.lineWidth = 1; g.fillStyle = nd.state === 'uncovered' ? C.unknown : C.ink; var text = short(nd.name, 26), tw = g.measureText(text).width, lx = nd.x < 0 ? x - rad - 6 - tw : x + rad + 6, ly = y + (nd.z < 0 ? -9 : 9), step = nd.z < 0 ? -14 : 14, tries = 0;
+          /* a label that would land on one already drawn moves along until it is clear */
+          while (tries++ < 8 && boxes.some(function (bx) { return lx < bx.x + bx.w + 4 && lx + tw + 4 > bx.x && Math.abs(ly - bx.y) < 13; })) ly += step;
+          boxes.push({ x: lx, y: ly, w: tw }); g.fillText(text, lx, ly); hit(x - rad - 2, y - rad - 2, rad * 2 + 4, rad * 2 + 4, nd.id);
         });
       }, legend([['disallowed', 'a use with a gap, or disallowed'], ['weak', 'unconfirmed, deprecated or legacy'], ['yes', 'inventoried and acceptable'], ['partial', 'a place nobody looked at']]));
       if (S.mode === '3d') { var drag = null; cv.addEventListener('mousedown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: S.cam.yaw, pitch: S.cam.pitch, moved: false }; });

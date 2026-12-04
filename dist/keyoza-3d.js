@@ -1,4 +1,4 @@
-/*! keyoza 0.1.1: 3D module | Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/keyoza */
+/*! keyoza 0.1.2: 3D module | Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/keyoza */
 /*! keyoza 3D form of the rings view. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial 1.0.0 */
 /* An optional module, loaded when a 3D view is first shown. One meaning: the ring is exposure, height is how much cryptography is known at a place.
    Each use is one block. A place nobody looked at is a wire frame as tall as the tallest tower, so a blind spot has a shape and cannot be read as a low one. */

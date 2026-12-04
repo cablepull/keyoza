@@ -5,7 +5,7 @@
   else root.KeyozaEngineJS = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var ENGINE_VERSION = '0.1.1';
+  var ENGINE_VERSION = '0.1.2';
   var CONTRACT = '1';
 
   /* ---- vocabulary. docs/ontology.json is generated from these. ---- */

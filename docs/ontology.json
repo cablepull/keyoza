@@ -1,6 +1,6 @@
 {
- "keyoza": "0.1.1",
- "engine": "0.1.1",
+ "keyoza": "0.1.2",
+ "engine": "0.1.2",
  "contract": "1",
  "cyclonedx": "1.7",
  "vocabulary": {

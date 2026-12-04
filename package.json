@@ -1,6 +1,6 @@
 {
   "name": "keyoza",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "What cryptography do we depend on, where is it, and how do we know? A cryptography bill of materials reconciled across what is declared, found, held and observed.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
